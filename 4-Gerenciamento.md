@@ -16,7 +16,7 @@ Nesta página sera detalhado o funcionamento do **Escalonador**, **Gerenciador d
 - Ao final do processo a `CPU` joga o processo para o final da lista.
 
 <div>
-  <img src="https://github.com/danieldiv/sistema-operacional-minix/blob/main/src/resource/imgs/chaveamento-circular.png" width=50%/>
+  <img src="https://github.com/danieldiv/minix/blob/master/imgs/escalonamento-circular.png" width=50%/>
 </div>
 
 ## Quantum
@@ -30,7 +30,7 @@ Nesta página sera detalhado o funcionamento do **Escalonador**, **Gerenciador d
 ## Filas de prioridade
 
 <div>
-  <img src="https://github.com/danieldiv/sistema-operacional-minix/blob/main/src/resource/imgs/fila-prioridade.png" width=50%>
+  <img src="https://github.com/danieldiv/minix/blob/master/imgs/fila-prioridade.png" width=50%>
 </div>
 
 - Ordem de prioridade -> `0` até `15`, onde `0` tem a maior prioridade e `15` a menor prioridade.
