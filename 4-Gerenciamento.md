@@ -44,3 +44,7 @@ Nesta página sera detalhado o funcionamento do **Escalonador**, **Gerenciador d
 # Gerenciador de memoria
 
 # Gerenciador de arquivo
+
+# Referências
+
+- https://deinfo.uepg.br/~alunoso/2019/SO/MINIX/MEMORIA/index.html
