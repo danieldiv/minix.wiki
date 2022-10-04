@@ -45,15 +45,15 @@ Nesta página sera detalhado o funcionamento do **Escalonador**, **Gerenciador d
 
 - O gerenciamento de memória do Minix 3 é diferente dos demais SOs, uma vez que ele não se utiliza de paginação ou swapping. Além do fato que, o gerenciamento de memória é mesclado com o gerenciamento de processos.
 
-- Utiliza-se de um sistema de lacunas, onde quando ocorrem chamadas de sistema `fork` ou `exec`, a lista é percorrida até que seja encontrado uma primeira lacuna que couber e que seja suficientemente grande, também conhecida como *_first-fit_*.
+- Utiliza-se de um sistema de lacunas, onde quando ocorrem chamadas de sistema `fork` ou `exec`, a lista é percorrida até que seja encontrado uma primeira lacuna que couber e que seja suficientemente grande, também conhecida como **_first-fit_**.
 
-- Não ocorrer a paginação e nem o swapping é bem incomum, no entanto, tem certas explicações para tal decisão, como: *sistema simples e fácil compreensão*, *facilidade em portar o sistema Minix 3 para qualquer outro hardware* e também porque foi *projetada para uma IBM PC* que nem continha uma MMU (_Memory Manager Unit_), impossibilitando de vez a paginação. Levando o Minix a ser usado em unidades de sistemas embarcados, como DVD Players, câmeras digitais e equipamentos de som e etc..
+- Não ocorrer a paginação e nem o swapping é bem incomum, no entanto, tem certas explicações para tal decisão, como: **sistema simples e fácil compreensão**, **facilidade em portar o sistema Minix 3 para qualquer outro hardware** e também porque foi **projetada para uma IBM PC** que nem continha uma MMU (_Memory Manager Unit_), impossibilitando de vez a paginação. Levando o Minix a ser usado em unidades de sistemas embarcados, como DVD Players, câmeras digitais e equipamentos de som e etc..
 
 ## Alocação dos espaços em memória
 
-- Os programas do MINIX 3 podem ser compilados para usar os espaços I (*instruções-código*) e D (*dados e pilha*) combinados, nos quais todas as partes do processo (*texto, dados e pilha*) compartilham um bloco de memória alocado e liberado como uma unidade. Entretanto, o padrão é compilar programas para usar espaços I e D separados. Os processos que utilizam os espaços I e D separados podem usar a memória mais eficientemente, mas tirar proveito desse recurso complica as coisas.
+- Os programas do MINIX 3 podem ser compilados para usar os espaços I (**instruções-código**) e D (**dados e pilha**) combinados, nos quais todas as partes do processo (**texto, dados e pilha**) compartilham um bloco de memória alocado e liberado como uma unidade. Entretanto, o padrão é compilar programas para usar espaços I e D separados. Os processos que utilizam os espaços I e D separados podem usar a memória mais eficientemente, mas tirar proveito desse recurso complica as coisas.
 
-- Os programas com espaços I e D separados tiram proveito de um modo de gerenciamento de memória melhorado, chamado *texto compartilhado*. Quando tal processo executa uma operação `fork`, é alocada apenas a quantidade de memória necessária para uma cópia dos dados e da pilha do novo processo. Tanto o pai como o filho compartilham o código executável que já está sendo usado pelo pai. Além disso, quando um novo processo utiliza-se da operação `exec`, será pesquisado se existe outro processo com um código compartilhável, se sim é apenas alocado seus dados e pilhas na memória.
+- Os programas com espaços I e D separados tiram proveito de um modo de gerenciamento de memória melhorado, chamado **texto compartilhado**. Quando tal processo executa uma operação `fork`, é alocada apenas a quantidade de memória necessária para uma cópia dos dados e da pilha do novo processo. Tanto o pai como o filho compartilham o código executável que já está sendo usado pelo pai. Além disso, quando um novo processo utiliza-se da operação `exec`, será pesquisado se existe outro processo com um código compartilhável, se sim é apenas alocado seus dados e pilhas na memória.
 
 imagem
 
@@ -70,13 +70,13 @@ imagem
 imagens
 
 - Se o processo usa espaços I e D separados, é feita uma pesquisa dos campos `mp_dev`, `mp_ino` e `mp_ctime` em cada entrada de `mproc`.
-Além das informações de segmento, `mproc` também contém informações adicionais sobre o processo. Isso inclui a ID do processo (PID) em si e de seu pai, os UIDs e GIDs (reais e efetivos), informações sobre sinais e o status de saída, caso o processo já tenha terminado, mas seu pai ainda não executou uma operação *_wait_* para ele.
+Além das informações de segmento, `mproc` também contém informações adicionais sobre o processo. Isso inclui a ID do processo (PID) em si e de seu pai, os UIDs e GIDs (reais e efetivos), informações sobre sinais e o status de saída, caso o processo já tenha terminado, mas seu pai ainda não executou uma operação **_wait_** para ele.
 
 imagem
 
 ## Lacunas
 
-- Os espaços entre os segmentos de dados e de pilha não são considerados lacunas; eles já foram alocados para processos. Conseqüentemente, eles não estão contidos na lista de lacunas livres. Cada entrada da lista de lacunas tem três campos: o *endereço de base da lacuna*, em clicks; o *tamanho da lacuna*, também em clicks; e *um ponteiro para a próxima entrada na lista*. A lista é de encadeada simples, de modo que é fácil encontrar a próxima lacuna a partir de qualquer lacuna dada, mas para encontrar a lacuna anterior, você precisa pesquisar a lista inteira desde o início, até chegar à lacuna dada. As principais operações na lista de lacunas são a alocação de uma parte da memória de determinado tamanho e o retorno de uma alocação existente.
+- Os espaços entre os segmentos de dados e de pilha não são considerados lacunas; eles já foram alocados para processos. Conseqüentemente, eles não estão contidos na lista de lacunas livres. Cada entrada da lista de lacunas tem três campos: o **endereço de base da lacuna**, em clicks; o **tamanho da lacuna**, também em clicks; e **um ponteiro para a próxima entrada na lista**. A lista é de encadeada simples, de modo que é fácil encontrar a próxima lacuna a partir de qualquer lacuna dada, mas para encontrar a lacuna anterior, você precisa pesquisar a lista inteira desde o início, até chegar à lacuna dada. As principais operações na lista de lacunas são a alocação de uma parte da memória de determinado tamanho e o retorno de uma alocação existente.
 
 imagem
 
