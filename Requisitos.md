@@ -1,0 +1,1 @@
+<a href="https://wiki.minix3.org/doku.php?id=releases:3.2.0:usersguide:hardwarerequirements">Requsitos do Minix </p>
