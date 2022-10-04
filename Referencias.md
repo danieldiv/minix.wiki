@@ -1,0 +1,1 @@
+- https://deinfo.uepg.br/~alunoso/2019/SO/MINIX/MEMORIA/index.html
