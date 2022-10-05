@@ -55,6 +55,10 @@ Nesta página sera detalhado o funcionamento do **Escalonador**, **Gerenciador d
 
 - Os programas com espaços I e D separados tiram proveito de um modo de gerenciamento de memória melhorado, chamado **texto compartilhado**. Quando tal processo executa uma operação `fork`, é alocada apenas a quantidade de memória necessária para uma cópia dos dados e da pilha do novo processo. Tanto o pai como o filho compartilham o código executável que já está sendo usado pelo pai. Além disso, quando um novo processo utiliza-se da operação `exec`, será pesquisado se existe outro processo com um código compartilhável, se sim é apenas alocado seus dados e pilhas na memória.
 
+> fork: aloca quantidade e memória necessária pelo filho
+>
+> exec: altera a imagem da memória, tentando fazer uso do espaço original alocado por fork
+
 <div>
   <img src="https://github.com/danieldiv/minix/blob/master/imgs/prints_memoria/uso-memoria.png" width=50%/>
 </div>
@@ -96,3 +100,4 @@ Se o programa usa I e D separados, e uma pesquisa da tabela de processos identif
 # Referências
 
 - https://deinfo.uepg.br/~alunoso/2019/SO/MINIX/MEMORIA/index.html
+- http://higuita.com.br/so/Extra4-Minix3-Memoria.pdf
