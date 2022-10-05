@@ -55,7 +55,9 @@ Nesta página sera detalhado o funcionamento do **Escalonador**, **Gerenciador d
 
 - Os programas com espaços I e D separados tiram proveito de um modo de gerenciamento de memória melhorado, chamado **texto compartilhado**. Quando tal processo executa uma operação `fork`, é alocada apenas a quantidade de memória necessária para uma cópia dos dados e da pilha do novo processo. Tanto o pai como o filho compartilham o código executável que já está sendo usado pelo pai. Além disso, quando um novo processo utiliza-se da operação `exec`, será pesquisado se existe outro processo com um código compartilhável, se sim é apenas alocado seus dados e pilhas na memória.
 
-imagem
+<div>
+  <img src="https://github.com/danieldiv/minix/blob/master/imgs/prints_memoria/uso-memoria.png" width=50%/>
+</div>
 
 ## Processos na memória
 
@@ -67,18 +69,24 @@ imagem
 
 - A letra (c) da figura abaixo mostra as entradas de segmento para o _layout_ de memória da letra (a), para espaços I e D separados. Aqui, os segmentos de texto e de dados têm tamanho diferente de zero. O `_array_ mp_seg` mostrado na (b) ou (c) é usado principalmente para fazer o mapeamento de endereços virtuais em endereços de memória físicos. Dado um endereço virtual e o espaço ao qual ele pertence, é simples ver se o endereço virtual é válido ou se cai dentro de um segmento e, se for válido, qual é o endereço físico correspondente. A função de núcleo `umap_local` realiza esse mapeamento para as tarefas de E/S e de cópia em espaço de usuário (e dele), por exemplo.
 
-imagens
+<div>
+  <img src="https://github.com/danieldiv/minix/blob/master/imgs/prints_memoria/mem-abc.png" width=50%/>
+</div>
 
 - Se o processo usa espaços I e D separados, é feita uma pesquisa dos campos `mp_dev`, `mp_ino` e `mp_ctime` em cada entrada de `mproc`.
 Além das informações de segmento, `mproc` também contém informações adicionais sobre o processo. Isso inclui a ID do processo (PID) em si e de seu pai, os UIDs e GIDs (reais e efetivos), informações sobre sinais e o status de saída, caso o processo já tenha terminado, mas seu pai ainda não executou uma operação **_wait_** para ele.
 
-imagem
+<div>
+  <img src="https://github.com/danieldiv/minix/blob/master/imgs/prints_memoria/operacao-mem.png" width=50%/>
+</div>
 
 ## Lacunas
 
 - Os espaços entre os segmentos de dados e de pilha não são considerados lacunas; eles já foram alocados para processos. Conseqüentemente, eles não estão contidos na lista de lacunas livres. Cada entrada da lista de lacunas tem três campos: o **endereço de base da lacuna**, em clicks; o **tamanho da lacuna**, também em clicks; e **um ponteiro para a próxima entrada na lista**. A lista é de encadeada simples, de modo que é fácil encontrar a próxima lacuna a partir de qualquer lacuna dada, mas para encontrar a lacuna anterior, você precisa pesquisar a lista inteira desde o início, até chegar à lacuna dada. As principais operações na lista de lacunas são a alocação de uma parte da memória de determinado tamanho e o retorno de uma alocação existente.
 
-imagem
+<div>
+  <img src="https://github.com/danieldiv/minix/blob/master/imgs/prints_memoria/code-mem.png" width=50%/>
+</div>
 
 - Quando um processo termina sua limpeza, sua memória de dados e de pilha é retornada para a lista de lacunas livres. Se ele utiliza I e D combinados, isso libera toda a sua memória, pois esses programas nunca têm uma alocação de memória separada para texto.
 Se o programa usa I e D separados, e uma pesquisa da tabela de processos identificar que nenhum outro processo está compartilhando o texto, a área de memória do texto também será liberada. Uma vez que, com texto compartilhado, as regiões de texto e dados não são necessariamente adjacentes, duas regiões de memória podem ser liberadas. Para cada região retornada, se um dos vizinhos dessa região, ou ambos, forem lacunas, eles serão fusionados, de modo que nunca ocorrem lacunas adjacentes. Assim, o número, a localização e os tamanhos das lacunas variam continuamente durante a operação do sistema.
