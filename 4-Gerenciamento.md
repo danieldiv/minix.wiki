@@ -48,7 +48,7 @@ Nesta página sera detalhado o funcionamento do **Escalonador**, **Gerenciador d
 - Utiliza-se de um `sistema de lacunas`, onde quando ocorrem chamadas de sistema `fork` ou `exec`, a lista é percorrida até que seja encontrado uma primeira lacuna que couber e que seja suficientemente grande, também conhecida como **_first-fit_**.
 
 <div>
-  <img src="https://github.com/danieldiv/minix/blob/master/imgs/prints_memoria/init-fork-exec.png" width=75%/>
+  <img src="https://github.com/danieldiv/minix/blob/master/imgs/prints_memoria/init-fork-exec2.png" width=75%/>
 </div>
 
 > fork = Faz uma cópia do processo que chama esta system call em umas das lacunas disponíveis. Para isto, chama a função de alocação de memória.
