@@ -45,7 +45,7 @@ Nesta página sera detalhado o funcionamento do **Escalonador**, **Gerenciador d
 
 - O gerenciamento de memória do Minix 3 é diferente dos demais SOs, uma vez que ele não se utiliza de paginação ou swapping. Além do fato que, o gerenciamento de memória é mesclado com o gerenciamento de processos.
 
-- Utiliza-se de um sistema de lacunas, onde quando ocorrem chamadas de sistema `fork` ou `exec`, a lista é percorrida até que seja encontrado uma primeira lacuna que couber e que seja suficientemente grande, também conhecida como **_first-fit_**.
+- Utiliza-se de um `sistema de lacunas`, onde quando ocorrem chamadas de sistema `fork` ou `exec`, a lista é percorrida até que seja encontrado uma primeira lacuna que couber e que seja suficientemente grande, também conhecida como **_first-fit_**.
 
 - Não ocorrer a paginação e nem o swapping é bem incomum, no entanto, tem certas explicações para tal decisão, como: **sistema simples e fácil compreensão**, **facilidade em portar o sistema Minix 3 para qualquer outro hardware** e também porque foi **projetada para uma IBM PC** que nem continha uma MMU (_Memory Manager Unit_), impossibilitando de vez a paginação. Levando o Minix a ser usado em unidades de sistemas embarcados, como DVD Players, câmeras digitais e equipamentos de som e etc..
 
@@ -77,7 +77,7 @@ Nesta página sera detalhado o funcionamento do **Escalonador**, **Gerenciador d
 Além das informações de segmento, `mproc` também contém informações adicionais sobre o processo. Isso inclui a ID do processo (PID) em si e de seu pai, os UIDs e GIDs (reais e efetivos), informações sobre sinais e o status de saída, caso o processo já tenha terminado, mas seu pai ainda não executou uma operação **_wait_** para ele.
 
 <div>
-  <img src="https://github.com/danieldiv/minix/blob/master/imgs/prints_memoria/operacao-mem.png" width=50%/>
+  <img src="https://github.com/danieldiv/minix/blob/master/imgs/prints_memoria/operacao-mem.png" width=75%/>
 </div>
 
 ## Lacunas
