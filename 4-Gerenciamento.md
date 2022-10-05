@@ -85,7 +85,7 @@ Além das informações de segmento, `mproc` também contém informações adici
 - Os espaços entre os segmentos de dados e de pilha não são considerados lacunas; eles já foram alocados para processos. Conseqüentemente, eles não estão contidos na lista de lacunas livres. Cada entrada da lista de lacunas tem três campos: o **endereço de base da lacuna**, em clicks; o **tamanho da lacuna**, também em clicks; e **um ponteiro para a próxima entrada na lista**. A lista é de encadeada simples, de modo que é fácil encontrar a próxima lacuna a partir de qualquer lacuna dada, mas para encontrar a lacuna anterior, você precisa pesquisar a lista inteira desde o início, até chegar à lacuna dada. As principais operações na lista de lacunas são a alocação de uma parte da memória de determinado tamanho e o retorno de uma alocação existente.
 
 <div>
-  <img src="https://github.com/danieldiv/minix/blob/master/imgs/prints_memoria/code-mem.png" width=50%/>
+  <img src="https://github.com/danieldiv/minix/blob/master/imgs/prints_memoria/code-mem.png" width=75%/>
 </div>
 
 - Quando um processo termina sua limpeza, sua memória de dados e de pilha é retornada para a lista de lacunas livres. Se ele utiliza I e D combinados, isso libera toda a sua memória, pois esses programas nunca têm uma alocação de memória separada para texto.
