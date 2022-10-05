@@ -47,6 +47,14 @@ Nesta página sera detalhado o funcionamento do **Escalonador**, **Gerenciador d
 
 - Utiliza-se de um `sistema de lacunas`, onde quando ocorrem chamadas de sistema `fork` ou `exec`, a lista é percorrida até que seja encontrado uma primeira lacuna que couber e que seja suficientemente grande, também conhecida como **_first-fit_**.
 
+<div>
+  <img src="https://github.com/danieldiv/minix/blob/master/imgs/prints_memoria/init-fork-exec.png" width=50%/>
+</div>
+
+> fork = Faz uma cópia do processo que chama esta system call em umas das lacunas disponíveis. Para isto, chama a função de alocação de memória.
+>
+> exec: Substitui a imagem de um processo por outra imagem. Devido à diferença de tamanho entre as imagens, a imagem atual é retirada da memória e então uma nova parcela de memória é alocada para a nova imagem. 
+
 - Não ocorrer a paginação e nem o swapping é bem incomum, no entanto, tem certas explicações para tal decisão, como: **sistema simples e fácil compreensão**, **facilidade em portar o sistema Minix 3 para qualquer outro hardware** e também porque foi **projetada para uma IBM PC** que nem continha uma MMU (_Memory Manager Unit_), impossibilitando de vez a paginação. Levando o Minix a ser usado em unidades de sistemas embarcados, como DVD Players, câmeras digitais e equipamentos de som e etc..
 
 ## Alocação dos espaços em memória
@@ -54,10 +62,6 @@ Nesta página sera detalhado o funcionamento do **Escalonador**, **Gerenciador d
 - Os programas do MINIX 3 podem ser compilados para usar os espaços I (**instruções-código**) e D (**dados e pilha**) combinados, nos quais todas as partes do processo (**texto, dados e pilha**) compartilham um bloco de memória alocado e liberado como uma unidade. Entretanto, o padrão é compilar programas para usar espaços I e D separados. Os processos que utilizam os espaços I e D separados podem usar a memória mais eficientemente, mas tirar proveito desse recurso complica as coisas.
 
 - Os programas com espaços I e D separados tiram proveito de um modo de gerenciamento de memória melhorado, chamado **texto compartilhado**. Quando tal processo executa uma operação `fork`, é alocada apenas a quantidade de memória necessária para uma cópia dos dados e da pilha do novo processo. Tanto o pai como o filho compartilham o código executável que já está sendo usado pelo pai. Além disso, quando um novo processo utiliza-se da operação `exec`, será pesquisado se existe outro processo com um código compartilhável, se sim é apenas alocado seus dados e pilhas na memória.
-
-> fork: aloca quantidade e memória necessária pelo filho
->
-> exec: altera a imagem da memória, tentando fazer uso do espaço original alocado por fork
 
 <div>
   <img src="https://github.com/danieldiv/minix/blob/master/imgs/prints_memoria/uso-memoria.png" width=50%/>
@@ -100,4 +104,5 @@ Se o programa usa I e D separados, e uma pesquisa da tabela de processos identif
 # Referências
 
 - https://deinfo.uepg.br/~alunoso/2019/SO/MINIX/MEMORIA/index.html
-- http://higuita.com.br/so/Extra4-Minix3-Memoria.pdf
+- http://higuita.com.br/so/Extra4-Minix3-Memoria.pdf (verificar)
+- https://www2.pcs.usp.br/~jkinoshi/2008/projs/r4_anaue_carolina_fabiogutiyama.pdf
