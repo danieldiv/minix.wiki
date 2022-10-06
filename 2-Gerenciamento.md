@@ -1,15 +1,15 @@
 Nesta página sera detalhado o funcionamento do **Escalonador**, **Gerenciador de memoria** e **Gerenciador de arquivo**.
 
-# Escalonamento
+# Escalonamento ao escalonamento
 
-## Introducao
+### Introducao
 
 Na época dos sistemas de lote, com entrada na forma de uma fi ta magnética, o algoritmo de
 escalonamento era simples: apenas executar o próximo job da fita. Nos sistemas com compartilhamento de tempo, o algoritmo de escalonamento se tornou mais complexo, pois geralmente havia vários usuários esperando o serviço. Também pode haver um ou mais fluxos de lote (por exemplo, em uma companhia de seguros, para processar pedidos).
 
 > Antes de falar sobre o escalonamento do MINI 3, será apresentado um pouco sobre o comportamento de processos.
 
-## Comportamento de processos
+### Comportamento de processos
 
 - Praticamente todos os processos alternam rajadas de computação com requisições de E/S
   (disco), como mostra a Figura 2-22. Normalmente, a CPU executa por algum tempo sem
