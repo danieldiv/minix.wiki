@@ -32,7 +32,20 @@ Ao contrário do UNIX, cujo núcleo é um programa monolítico e não dividido e
 
 - O servidor de reencarnação se torna pai de todos os outros processos iniciados a partir da imagem de _boot_ (por exemplo, os drivers e servidores). A lógica disso é que o servidor de reencarnação é o processo que deve ser informado se qualquer um deles precisar ser reiniciado.
 
-- Mesmo depois que init começa a ser executado, existem diferenças entre a maneira como uma árvore de processos é construída no MINIX 3 e na forma convencional. Em um sistema do tipo UNIX, o programa init recebe o PID 1 e mesmo que init não seja o primeiro processo a ser executado, o PID 1 tradicional é reservado para ele no MINIX 3. Assim como acontece em todos os processos de espaço de usuário na imagem de boot (exceto o gerenciador de processos), init se torna um dos fi lhos do servidor de reencarnação. Assim como em um sistema tipo UNIX padrão, init executa primeiro o script de shell **/etc/rc**.
+- Mesmo depois que _init_ começa a ser executado, existem diferenças entre a maneira como uma árvore de processos é construída no MINIX 3 e na forma convencional. Em um sistema do tipo UNIX, o programa _init_ recebe o PID 1 e mesmo que _init_ não seja o primeiro processo a ser executado, o PID 1 tradicional é reservado para ele no MINIX 3. Assim como acontece em todos os processos de espaço de usuário na imagem de boot (exceto o gerenciador de processos), _init_ se torna um dos filhos do servidor de reencarnação. Assim como em um sistema tipo UNIX padrão, _init_ executa primeiro o script de shell **/etc/rc**.
+
+> exceto quanto às tarefas compiladas no núcleo e o gerenciador de processos, todos os processos, tanto de sistema como de usuário, formam uma árvore. Mas, ao contrário da árvore de processos de um sistema UNIX convencional, _init_ não está na raiz da árvore e a estrutura da árvore não permite que se determine a ordem em que os processos de sistema foram iniciados.
+
+### Chamadas de sistema
+
+- As duas principais chamadas de sistema do MINIX 3 para gerenciamento de processos são fork e exec
+
+- `Fork` -> Fork é a única maneira de criar um novo processo
+- `Exec` -> Exec permite que um processo execute um programa especificado
+
+> Quando um programa é executado, ele recebe uma parte da memória, cujo tamanho é especifi cado no cabeçalho do arquivo do programa. Ele mantém essa quantidade de memória durante toda sua execução, embora a distribuição entre segmento de dados, segmento de pilha e zonas não utilizadas possa variar quando o processo é executado.
+
+> Todas as informações sobre um processo são mantidas na tabela de processos, que é dividida entre o núcleo, o gerenciador de processos e o sistema de arquivos, cada um dos quais tendo os campos necessários.
 
 ## Imagens Livro Tanenbaum
 
