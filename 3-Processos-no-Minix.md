@@ -1,0 +1,40 @@
+# Visão geral dos processos no Minix 3
+
+Ao contrário do UNIX, cujo núcleo é um programa monolítico e não dividido em módulos, o MINIX 3 é uma coleção de processos que se comunicam entre si e também com processos de usuário, utilizando uma única primitiva de comunicação entre processos - a passagem de mensagens. Esse projeto proporciona uma estrutura mais flexível e modular, tornando fácil, por exemplo, substituir o sistema de arquivos inteiro por outro completamente diferente, sem nem mesmo precisar recompilar o núcleo.
+
+## A estrutura interna do MINIX 3
+
+- O MINIX 3 é estruturado em quatro camadas, cada uma executando uma função bem-definida. As quatro camadas estão ilustradas na Figura 2-29.
+
+![Scrennshot](imgs/fig2-29.png "fig2-29")
+
+> Gabriel, detalhar ...
+
+## Gerenciamento de processos no MINIX 3
+
+- No MINIX 3, os processos seguem o modelo genérico de processo descrito na [Página 2](https://github.com/danieldiv/minix/wiki/2-Processos). Os processos podem criar subprocessos, os quais, por sua vez, podem criar outros subprocessos, produzindo uma árvore de processos. Na verdade, todos os processos de usuário no sistema inteiro fazem parte de uma única árvore, com _init_ (veja Figura 2-29) na raiz. Os servidores e os _drivers_ de dispositivo são um caso especial já que alguns deles devem ser executados antes de qualquer processo de usuário e mesmo do processo _init_.
+
+## Um pouco sobre a inicialização do MINIX 3
+
+- A inicialização não é uma operação simples. As operações que estão nos domínios do driver de disco e do sistema de arquivos devem ser executadas pelo programa de _boot_ antes que essas partes do sistema estejam ativas. Uma vez terminada a operação de carregamento, o núcleo começa a ser executado.
+
+- Durante sua fase de inicialização, o núcleo inicia as tarefas de sistema e de relógio e depois o gerenciador de processos e o sistema de arquivos. O gerenciador de processos e o sistema de arquivos cooperam então na inicialização de outros servidores e _drivers_ que fazem parte da imagem de _boot_. Quando todos eles tiverem sido executados e inicializados, serão bloqueados, na espera de algo para fazer. O escalonamento do MINIX 3 é baseado em prioridade. Somente quando todas as tarefas, _drivers_ e servidores carregados na imagem de _boot_ tiverem sido bloqueados é que _init_, o primeiro processo de usuário, será executado. Os componentes de sistema carregados com a imagem de _boot_ ou durante a inicialização aparecem na Figura 2-30.
+
+## Inicialização da árvore de processos
+
+- **Init** é o primeiro processo de usuário e o último processo carregado como parte da imagem de _boot_. Você poderia pensar que o princípio da construção de uma árvore de processos, como a da Figura 1-5, acontece quando _init_ começa a ser executado. Bem, não exatamente. Isso seria verdade em um sistema operacional convencional, mas o MINIX 3 é diferente.
+
+![Scrennshot](imgs/fig1-5.png "fig1-5")
+
+- Primeiramente, já existem vários processos de sistema em execução quando _init_ começa a executar. As tarefas _CLOCK_ e _SYSTEM_ executadas dentro do núcleo são processos exclusivos, invisíveis fora do núcleo. Elas não recebem PIDs e não são consideradas parte de nenhuma árvore de processos. O gerenciador de processos é o primeiro processo a ser executado no espaço de usuário; ele recebe o PID 0 e não é filho nem pai de nenhum outro processo.
+
+![Scrennshot](imgs/fig2-30.png "fig2-30")
+
+- O servidor de reencarnação se torna pai de todos os outros processos iniciados a partir da imagem de _boot_ (por exemplo, os drivers e servidores). A lógica disso é que o servidor de reencarnação é o processo que deve ser informado se qualquer um deles precisar ser reiniciado.
+
+- Mesmo depois que init começa a ser executado, existem diferenças entre a maneira como uma árvore de processos é construída no MINIX 3 e na forma convencional. Em um sistema do tipo UNIX, o programa init recebe o PID 1 e mesmo que init não seja o primeiro processo a ser executado, o PID 1 tradicional é reservado para ele no MINIX 3. Assim como acontece em todos os processos de espaço de usuário na imagem de boot (exceto o gerenciador de processos), init se torna um dos fi lhos do servidor de reencarnação. Assim como em um sistema tipo UNIX padrão, init executa primeiro o script de shell **/etc/rc**.
+
+## Imagens Livro Tanenbaum
+
+- Figura 2-29 -> pag 120
+- Figura 2-30 -> pag 125
