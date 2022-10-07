@@ -1,6 +1,6 @@
-Nesta página sera detalhado o funcionamento do **Escalonador** e **Gerenciador de processos**.
+Nesta página sera detalhado o funcionamento do **Escalonador** e **Gerenciamento de processos**.
 
-# Escalonamento ao escalonamento
+# Escalonamento
 
 ## Introducao
 
