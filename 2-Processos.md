@@ -79,22 +79,23 @@ escalonamento era simples: apenas executar o próximo job da fita. Nos sistemas 
 
 ### Sistema de lote
 
-- Taxa de saída - maximizar o número de jobs por hora
-
-- Tempo de retorno - minimizar o tempo entre envio e término
-
-- Utilização da CPU - manter a CPU ocupada o máximo de tempo possível
+> Taxa de saída - maximizar o número de jobs por hora
+>
+> Tempo de retorno - minimizar o tempo entre envio e término
+>
+> Utilização da CPU - manter a CPU ocupada o máximo de tempo possível
 
 ### Sistemas interativos
 
-- Tempo de resposta - atender rapidamente as requisições
-
-- Proporcionalidade - satisfazer às expectativas dos usuários
+> Tempo de resposta - atender rapidamente as requisições
+>
+> Proporcionalidade - satisfazer às expectativas dos usuários
 
 ### Sistemas de tempo real
 
-Cumprir os prazos fi nais - evitar a perda de dados
-Previsibilidade - evitar degradação da qualidade em sistemas multimídia
+> Cumprir os prazos fi nais - evitar a perda de dados
+>
+> Previsibilidade - evitar degradação da qualidade em sistemas multimídia
 
 ## Imagens Livro Tanenbaum
 
