@@ -24,6 +24,21 @@ escalonamento era simples: apenas executar o próximo job da fita. Nos sistemas 
 
 ![Scrennshot](imgs/fig2-22.png "fig2-22")
 
+## Quando fazer o escalonamento
+
+- É exigido absolutamente em duas ocasiões.
+
+  1. Quando um processo termina
+  2. Quando um processo é bloqueado em uma operação de E/S ou em um semáforo
+
+- Em cada um desses casos, o processo que estava em execução se torna não apto a continuar, de modo que outro processo deva ser escolhido para executar em seguida. Existem três outras ocasiões em que o escalonamento é normalmente feito, embora, logicamente falando, não seja absolutamente necessário nesses momentos:
+
+  1. Quando um novo processo é criado.
+  2. Quando ocorre uma interrupção de E/S.
+  3. Quando ocorre uma interrupção de relógio.
+
+- No caso de um novo processo, faz sentido reavaliar as prioridades nesse momento. Em alguns casos, o processo pai pode solicitar uma prioridade diferente para o processo fi lho.
+
 ## Imagens Livro Tanenbaum
 
 - Figura 2-22 -> pag 104
