@@ -58,7 +58,7 @@ Ao contrário do UNIX, cujo núcleo é um programa monolítico e não dividido e
 > servidores abaixo dos drivers
 > processos de usuário por último
 
-`um processo de usuário não será executado a menos que todos os processos de sistema não tenham nada para fazer e, um processo de sistema não pode ser impedido de executar por um processo de usuário`
+> um processo de usuário não será executado a menos que todos os processos de sistema não tenham nada para fazer e, um processo de sistema não pode ser impedido de executar por um processo de usuário
 
 > Se nenhum processo estiver pronto, o processo especial _IDLE_ é escolhido para executar. Isso põe a CPU em um modo de baixa energia até que ocorra a próxima interrupção
 
