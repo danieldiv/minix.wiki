@@ -79,7 +79,8 @@ minix/ – arquivos de cabeçalho utilizados pelo sistema operacional MINIX 3.
 > src/ = src/minix/
 
 ```
-Além de src/include/, o diretório src/ contêm três outros subdiretórios importantes com código-fonte do sistema operacional:
+Além de src/include/, o diretório src/ contêm três outros subdiretórios
+importantes com código-fonte do sistema operacional:
 
 kernel/ – camada 1 (escalonador, mensagens, tarefas de relógio e de sistema).
 drivers/ – camada 2 (drivers de dispositivo para disco, console, impressora etc.).
