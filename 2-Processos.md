@@ -37,7 +37,35 @@ escalonamento era simples: apenas executar o próximo job da fita. Nos sistemas 
   2. Quando ocorre uma interrupção de E/S.
   3. Quando ocorre uma interrupção de relógio.
 
-- No caso de um novo processo, faz sentido reavaliar as prioridades nesse momento. Em alguns casos, o processo pai pode solicitar uma prioridade diferente para o processo fi lho.
+- No caso de um novo processo, faz sentido reavaliar as prioridades nesse momento. Em alguns casos, o processo pai pode solicitar uma prioridade diferente para o processo filho.
+
+## Categorias de algoritmos de escalonamento
+
+1. Lote
+2. Interativo
+3. Tempo real
+
+### Lote
+
+- Nos sistemas de lote, não há usuários esperando impacientemente uma resposta rápida
+  em seus terminais. Conseqüentemente, com freqüência são aceitáveis algoritmos não-preemptivos ou algoritmos preemptivos com longos períodos de tempo para cada processo. Essa
+  estratégia reduz as trocas de processo e, assim, melhora o desempenho.
+
+### Interativo
+
+- Em um ambiente com usuários interativos, a preempção é fundamental para impedir
+  que um processo aproprie-se de todo o tempo de CPU e negue serviço para os outros. Mesmo que nenhum processo seja executado para sempre intencionalmente devido a um erro
+  de programa, um único processo poderia barrar os outros indefi nidamente. A preempção é
+  necessária para evitar esse comportamento.
+
+### Tempo real
+
+- Nos sistemas com restrições de tempo real, às vezes, a preempção é, estranhamente,
+  desnecessária, pois os processos sabem que não podem ser executados por longos períodos de
+  tempo e normalmente fazem seu trabalho e são rapidamente bloqueados. A diferença com os
+  sistemas interativos é que os sistemas de tempo real executam apenas os programas necessá-
+  rios a uma aplicação em particular. Já os sistemas interativos são de propósito geral e podem
+  executar qualquer tipo de programa, inclusive os que são mal-intencionados.
 
 ## Imagens Livro Tanenbaum
 
