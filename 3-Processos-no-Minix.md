@@ -64,6 +64,17 @@ Ao contrário do UNIX, cujo núcleo é um programa monolítico e não dividido e
 
 > Se nenhum processo estiver pronto, o processo especial _IDLE_ é escolhido para executar. Isso põe a CPU em um modo de baixa energia até que ocorra a próxima interrupção
 
+## Organização do código-fonte do MINIX 3
+
+```
+O diretório include/ contém diversos arquivos de cabeçalho padrão do POSIX. Além disso, ele tem três subdiretórios:
+
+sys/ – arquivos de cabeçalho adicionais do POSIX.
+minix/ – arquivos de cabeçalho utilizados pelo sistema operacional MINIX 3.
+```
+
+> include/ = src/minix
+
 ## Imagens Livro Tanenbaum
 
 - Figura 2-29 -> pag 120
