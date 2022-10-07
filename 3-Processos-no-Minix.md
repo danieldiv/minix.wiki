@@ -66,14 +66,49 @@ Ao contrário do UNIX, cujo núcleo é um programa monolítico e não dividido e
 
 ## Organização do código-fonte do MINIX 3
 
+> include/ = src/minix/include/
+
 ```
-O diretório include/ contém diversos arquivos de cabeçalho padrão do POSIX. Além disso, ele tem três subdiretórios:
+O diretório include/ contém diversos arquivos de cabeçalho padrão do POSIX.
+Alguns subdiretórios:
 
 sys/ – arquivos de cabeçalho adicionais do POSIX.
 minix/ – arquivos de cabeçalho utilizados pelo sistema operacional MINIX 3.
 ```
 
-> include/ = src/minix
+> src/ = src/minix/
+
+```
+Além de src/include/, o diretório src/ contêm três outros subdiretórios importantes com código-fonte do sistema operacional:
+
+kernel/ – camada 1 (escalonador, mensagens, tarefas de relógio e de sistema).
+drivers/ – camada 2 (drivers de dispositivo para disco, console, impressora etc.).
+servers/ – camada 3 (gerenciador de processos, sistema de arquivos, outros servidores).
+```
+
+### Diretorios
+
+- `src/servers/` -> contém o código-fonte do programa _init_ e do servidor de reencarnação, rs, ambos partes fundamentais de um sistema MINIX 3 funcional
+
+- `src/drivers/` -> / têm os códigos-fonte de _drivers_, incluindo _drivers_ de disco alternativos, placas de som e adaptadores de rede
+
+- `src/test/` -> projetado para testar completamente um sistema MINIX 3 recentemente compilado
+
+- `src/commands/` -> possui o código-fonte dos programas utilitários
+
+- `src/kernel/const.h` -> define as constantes usadas no núcleo
+
+- `src/servers/pm/const.h` -> define as constantes usadas pelo gerenciador de processos, etc
+
+- `src/kernel/` -> contém o código da camada 1. Essa camada inclui funções que tratam da inicialização do sistema, de interrupções, da passagem de mensagens e do escalonamento de processos
+
+- `src/drivers/` -> suportam diversos _drivers_ de dispositivo, a segunda camada
+
+- `src/servers/pm/` -> arquivos do gerenciador de processos
+
+- `src/servers/fs/` -> sistema de arquivos
+
+> src/servers/fs/: Diretorio não encontrado
 
 ## Imagens Livro Tanenbaum
 
