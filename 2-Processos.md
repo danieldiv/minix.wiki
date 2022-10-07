@@ -1,15 +1,15 @@
-Nesta página sera detalhado o funcionamento do **Escalonador**, **Gerenciador de memoria** e **Gerenciador de arquivo**.
+Nesta página sera detalhado o funcionamento do **Escalonador** e **Gerenciador de processos**.
 
 # Escalonamento ao escalonamento
 
-### Introducao
+## Introducao
 
 Na época dos sistemas de lote, com entrada na forma de uma fi ta magnética, o algoritmo de
 escalonamento era simples: apenas executar o próximo job da fita. Nos sistemas com compartilhamento de tempo, o algoritmo de escalonamento se tornou mais complexo, pois geralmente havia vários usuários esperando o serviço. Também pode haver um ou mais fluxos de lote (por exemplo, em uma companhia de seguros, para processar pedidos).
 
 > Antes de falar sobre o escalonamento do MINI 3, será apresentado um pouco sobre o comportamento de processos.
 
-### Comportamento de processos
+## Comportamento de processos
 
 - Praticamente todos os processos alternam rajadas de computação com requisições de E/S (disco), como mostra a Figura 2-22. Normalmente, a CPU executa por algum tempo sem parar e, depois, é feita uma chamada de sistema para ler ou escrever em um arquivo. Quando a chamada de sistema termina, a CPU computa novamente, até precisar de mais dados ou ter de escrever mais dados e assim por diante.
 
@@ -71,6 +71,17 @@ escalonamento era simples: apenas executar o próximo job da fita. Nos sistemas 
 ![Scrennshot](imgs/fig2-27.png "fig2-27")
 
 > O MINIX 3 usa um sistema semelhante à Figura 2-27, embora existam 16 classes de prioridade na configuração padrão. No MINIX 3, os componentes do sistema operacional são executados como processos. O MINIX 3 coloca as tarefas (drivers de E/S) e servidores (gerenciador de memória, sistema de arquivos e rede) nas classes de prioridade mais alta.
+
+## Política versus mecanismo
+
+- `mecanismo` -> está no nucleo
+- `política` -> configurada por um processo de usuário
+
+## Escalonamento de threads
+
+- Quando vários processos têm múltiplas threads cada um, temos dois níveis de paralelismo presentes: processos e threads. O escalonamento em tais sistemas difere substancialmente, dependendo se as threads são suportadas em nível de usuário ou em nível de núcleo (ou ambos).
+
+> Uma diferença importante entre threads em nível de usuário e threads em nível de núcleo é o desempenho. Fazer um chaveamento de threads em nível de usuário exige algumas instruções de máquina. As threads em nível de núcleo exigem uma troca de contexto completa, alterando o mapa de memória e invalidando a cache, o que é muitas vezes mais lento. Por outro lado, com threads em nível de núcleo, bloquear uma thread em E/S não suspende o processo inteiro, como acontece com threads em nível de usuário.
 
 ## Imagens Livro Tanenbaum
 
