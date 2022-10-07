@@ -53,10 +53,12 @@ Ao contrário do UNIX, cujo núcleo é um programa monolítico e não dividido e
 
 - O escalonador do MINIX 3 utiliza um sistema de filas de múltiplos níveis. São definidas 16 filas, embora seja fácil modificá-lo para usar mais ou menos filas. A fila de prioridade mais baixa é usada apenas pelo processo **IDLE**, `que é executado quando não há mais nada para fazer`. Por padrão, os processos de usuário começam em uma fila vários níveis acima da mais baixa.
 
+```
   1.  tarefas normalmente possuem prioridade mais alta
   2.  drivers em seguida
   3.  servidores abaixo dos drivers
   4.  processos de usuário por último
+```
 
 > um processo de usuário não será executado a menos que todos os processos de sistema não tenham nada para fazer e, um processo de sistema não pode ser impedido de executar por um processo de usuário
 
