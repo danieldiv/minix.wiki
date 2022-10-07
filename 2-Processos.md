@@ -64,13 +64,13 @@ escalonamento era simples: apenas executar o próximo job da fita. Nos sistemas 
 
 ### Escalonamento por prioridade
 
-- O escalonamento round-robin faz a suposição implícita de que todos os processos são igualmente importantes. Com freqüência, as pessoas que possuem e operam computadores multiusuários têm idéias diferentes sobre esse assunto. Em uma universidade, a ordem da prioridade pode ser os diretores primeiro, depois os professores, secretários, inspetores e, fi nalmente, os alunos. A necessidade de levar em conta fatores externos conduz ao escalonamento por prioridade. A idéia básica é simples: cada processo recebe uma prioridade e o processo pronto, com a prioridade mais alta, tem permissão para executar.
+- O escalonamento round-robin faz a suposição implícita de que todos os processos são igualmente importantes. Com freqüência, as pessoas que possuem e operam computadores multiusuários têm idéias diferentes sobre esse assunto. Em uma universidade, a ordem da prioridade pode ser os diretores primeiro, depois os professores, secretários, inspetores e, finalmente, os alunos. A necessidade de levar em conta fatores externos conduz ao escalonamento por prioridade. A idéia básica é simples: cada processo recebe uma prioridade e o processo pronto, com a prioridade mais alta, tem permissão para executar.
 
 - A Figura 2-27 mostra um sistema com quatro classes de prioridade. O algoritmo de escalonamento é o seguinte: enquanto houver processos executáveis na classe de prioridade 4, executa cada um apenas por um quantum, no sistema round-robin, e nunca se incomoda com as classes de prioridade mais baixa. Se a classe de prioridade 4 estiver vazia, então executa os processos de classe 3 no sistema round-robin. Se as classes 4 e 3 estiverem vazias, então executa a classe 2 no sistema de round-robin e assim por diante. Se as prioridades não forem ajustadas ocasionalmente, as classes de prioridade mais baixa poderão sofrer inanição.
 
 ![Scrennshot](imgs/fig2-27.png "fig2-27")
 
-> O MINIX 3 usa um sistema semelhante à Figura 2-27, embora existam 16 classes de prioridade na confi guração padrão. No MINIX 3, os componentes do sistema operacional são executados como processos. O MINIX 3 coloca as tarefas (drivers de E/S) e servidores (gerenciador de memória, sistema de arquivos e rede) nas classes de prioridade mais alta.
+> O MINIX 3 usa um sistema semelhante à Figura 2-27, embora existam 16 classes de prioridade na configuração padrão. No MINIX 3, os componentes do sistema operacional são executados como processos. O MINIX 3 coloca as tarefas (drivers de E/S) e servidores (gerenciador de memória, sistema de arquivos e rede) nas classes de prioridade mais alta.
 
 ## Imagens Livro Tanenbaum
 
