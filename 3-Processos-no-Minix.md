@@ -43,9 +43,24 @@ Ao contrário do UNIX, cujo núcleo é um programa monolítico e não dividido e
 - `Fork` -> Fork é a única maneira de criar um novo processo
 - `Exec` -> Exec permite que um processo execute um programa especificado
 
-> Quando um programa é executado, ele recebe uma parte da memória, cujo tamanho é especifi cado no cabeçalho do arquivo do programa. Ele mantém essa quantidade de memória durante toda sua execução, embora a distribuição entre segmento de dados, segmento de pilha e zonas não utilizadas possa variar quando o processo é executado.
+> Quando um programa é executado, ele recebe uma parte da memória, cujo tamanho é especificado no cabeçalho do arquivo do programa. Ele mantém essa quantidade de memória durante toda sua execução, embora a distribuição entre segmento de dados, segmento de pilha e zonas não utilizadas possa variar quando o processo é executado.
 
 > Todas as informações sobre um processo são mantidas na tabela de processos, que é dividida entre o núcleo, o gerenciador de processos e o sistema de arquivos, cada um dos quais tendo os campos necessários.
+
+## Escalonamento de processos no MINIX 3
+
+- O sistema de interrupções é o que mantém um sistema operacional multiprogramado em funcionamento. Os processos são bloqueados quando fazem requisições de E/S, permitindo que outros processos sejam executados. Quando a operação de E/S é finalizada, o processo em execução corrente é interrompido pelo disco, pelo teclado ou por outro hardware. O relógio também gera interrupções, utilizadas para garantir que um processo de usuário que está em execução, e que não solicita requisições de E/S entrada, libere a CPU para dar a outros processos a chance de executar. É tarefa da camada inferior do MINIX 3 ocultar essas interrupções, transformando-as em mensagens. No que diz respeito aos processos, quando um dispositivo de E/S completa uma operação, ele envia uma mensagem para algum processo, despertando-o e tornando-o apto a executar.
+
+- O escalonador do MINIX 3 utiliza um sistema de filas de múltiplos níveis. São definidas 16 filas, embora seja fácil modificá-lo para usar mais ou menos filas. A fila de prioridade mais baixa é usada apenas pelo processo **IDLE**, `que é executado quando não há mais nada para fazer`. Por padrão, os processos de usuário começam em uma fila vários níveis acima da mais baixa.
+
+> tarefas normalmente possuem prioridade mais alta
+> drivers em seguida
+> servidores abaixo dos drivers
+> processos de usuário por último
+
+`um processo de usuário não será executado a menos que todos os processos de sistema não tenham nada para fazer e, um processo de sistema não pode ser impedido de executar por um processo de usuário`
+
+> Se nenhum processo estiver pronto, o processo especial _IDLE_ é escolhido para executar. Isso põe a CPU em um modo de baixa energia até que ocorra a próxima interrupção
 
 ## Imagens Livro Tanenbaum
 
