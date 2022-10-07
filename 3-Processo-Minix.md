@@ -12,7 +12,7 @@ Ao contrário do UNIX, cujo núcleo é um programa monolítico e não dividido e
 
 ## Gerenciamento de processos no MINIX 3
 
-- No MINIX 3, os processos seguem o modelo genérico de processo descrito na [Página 2](/2-Processos.md). Os processos podem criar subprocessos, os quais, por sua vez, podem criar outros subprocessos, produzindo uma árvore de processos. Na verdade, todos os processos de usuário no sistema inteiro fazem parte de uma única árvore, com init (veja Figura 2-29) na raiz. Os servidores e os drivers de dispositivo são um caso especial já que alguns deles devem ser executados antes de qualquer processo de usuário e mesmo do processo init.
+- No MINIX 3, os processos seguem o modelo genérico de processo descrito na [Página 2](./2-Processos.md). Os processos podem criar subprocessos, os quais, por sua vez, podem criar outros subprocessos, produzindo uma árvore de processos. Na verdade, todos os processos de usuário no sistema inteiro fazem parte de uma única árvore, com init (veja Figura 2-29) na raiz. Os servidores e os drivers de dispositivo são um caso especial já que alguns deles devem ser executados antes de qualquer processo de usuário e mesmo do processo init.
 
 ## Imagens Livro Tanenbaum
 
