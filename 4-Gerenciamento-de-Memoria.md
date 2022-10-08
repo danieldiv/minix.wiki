@@ -149,6 +149,11 @@ A idéia básica por trás da memória virtual é que o tamanho combinado do pro
 
 > com 12 bits para o deslocamento, é possivel endereçar todos os 4096 bytes dentro de uma página
 
+- **Problemas**
+
+1. A tabela de páginas pode ser extremamente grande.
+2. O mapeamento deve ser rápido.
+
 ## Imagens Livro Tanenbaum
 
 - Figura 4-1 -> pag 350
