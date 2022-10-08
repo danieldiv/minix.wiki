@@ -101,6 +101,20 @@ Com um sistema de lotes, organizar a memória em partições fixas é simples e 
 
 ![Scrennshot](imgs/fig4-6.png "fig4-6")
 
+- Quando os processos e lacunas são mantidos em uma lista ordenada pelo endereço, vários algoritmos podem ser usados para alocar memória para um processo recentemente criado (ou para um processo já existente que esteja sendo sofrendo swap do disco para a memória).
+  - `o primeiro que couber (first fit)` -> O gerenciador de processos percorre toda a lista de segmentos até encontrar uma lacuna que seja grande o suficiente, algoritmo rápido, pois pesquisa o mínimo possível.
+  - `o próximo que melhor couber (next fit)` -> procura até encontrar uma lacuna conveniente e memoriza essa posição. Possui desempenho pior que **o primeiro que couber (first fit)**.
+  - `o que melhor couber (best fit)` -> pesquisa a lista inteira e pega a menor lacuna que seja adequada. Algoritimo mais lento, pois precisa pesquisar a lista inteira sempre que é chamado. Gera lacunas maiores.
+  - `o que pior couber (worst fit)` -> Pega sempre a maior lacuna disponível, de modo que a lacuna dividida será grande o bastante para ser útil. Não é um bom algoritimo.
+
+> Com uma lista de lacunas ordenada pelo tamanho, os algoritmos do o _primeiro que couber_ e do _o que melhor couber_ são igualmente rápidos e o algoritmo do _o próximo que couber_ é inútil.
+
+- Um outro algoritmo de alocação é o do `o que mais rápido couber (quick fit)`, que mantém listas separadas para alguns dos tamanhos mais comuns solicitados.
+
+> Com o algoritmo do _o que mais rápido couber_, encontrar uma lacuna do tamanho exigido é extremamente rápido, mas ele tem a mesma desvantagem de todos os esquemas que ordenam pelo tamanho da lacuna; a saber, quando um processo termina ou é transferido para o disco, é dispendioso localizar seus vizinhos para ver se é possível aglutinar lacunas. Se a aglutinação não for feita, a memória se fragmentará rapidamente em um grande número de lacunas pequenas, nas quais nenhum processo caberá.
+
+## Memória virtual
+
 ## Imagens Livro Tanenbaum
 
 - Figura 4-1 -> pag 350
