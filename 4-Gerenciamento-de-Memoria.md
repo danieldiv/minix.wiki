@@ -92,7 +92,7 @@ Com um sistema de lotes, organizar a memória em partições fixas é simples e 
 
 - Outra maneira de monitorar a memória é manter uma lista encadeada de segmentos de memória alocados e livres, onde um segmento é um processo ou uma lacuna entre dois processos. A memória da Figura 4-5(a) está representada na Figura 4-5(c) como uma lista encadeada de segmentos.
 
-- Possui quatro combinações
+- **Possui quatro combinações**
   - `Figura 4-6(a)` -> atualizar a lista exige substituir um P por um L.
   - `Figura 4-6(b)` e também `Figura 4-6(c)` -> duas entradas são aglutinadas em uma e a lista se torna uma única entrada mais curta.
   - `Figura 4-6(d)` -> três entradas são aglutinadas e dois itens são removidos da lista.
