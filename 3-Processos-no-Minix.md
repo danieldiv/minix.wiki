@@ -109,7 +109,21 @@ servers/ – camada 3 (gerenciador de processos, sistema de arquivos, outros ser
 
 - `src/servers/fs/` -> sistema de arquivos
 
-> src/servers/fs/: Diretorio não encontrado
+> src/servers/fs/: Diretorio não encontrado no código disponivel no git
+
+## Escalonamento no MINIX 3
+
+- O MINIX 3 usa um algoritmo de escalonamento multinível. Os processos recebem prioridades iniciais, relacionadas à estrutura mostrada na Figura 2-29, mas existem mais camadas e a prioridade de um processo pode mudar durante sua execução.
+
+- As tarefas de relógio e de sistema, na camada 1 da Figura 2-29, recebem a prioridade mais alta. Os _drivers_ de dispositivo da camada 2 recebem prioridade mais baixa, mas nem todos são iguais. Os processos de servidor na camada 3 recebem prioridades mais baixas do que os _drivers_. Os processos de usuário começam com prioridade menor do que qualquer um dos processos de sistema e inicialmente são todos iguais, mas o comando _nice_ pode aumentar ou diminuir a prioridade de um processo de usuário.
+
+- O escalonador mantém 16 filas de processos prontos para executar (aptos), embora nem todos eles possam ser usados em dado momento. A Figura 2-43 mostra as filas e os processos que estão em vigor no instante em que o núcleo termina a inicialização e começa a executar.
+
+> O escalonamento em cada fila é _round-robin_. Se um processo em execução utiliza seu _quantum_, ele é movido para o final de sua fila e recebe um novo _quantum_. Entretanto, quando um processo bloqueado é despertado, se tiver sobrado uma parte de seu _quantum_ quando foi bloqueado, ele é posto no início de sua fila. Isto é, ele não recebe um novo _quantum_ completo; ele recebe apenas o que restava quando foi bloqueado.
+
+` O processo IDLE está sempre pronto e fi ca na fi la de prioridade mais baixa. Se todas as filas de prioridade mais alta estiverem vazias, o processo IDLE será executado.`
+
+![Scrennshot](imgs/fig2-43.png "fig2-43")
 
 ## Imagens Livro Tanenbaum
 
