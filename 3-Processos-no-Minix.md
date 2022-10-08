@@ -20,40 +20,42 @@ Conforme a Figura 2-29:
     </li>
   </strong>
   <p align="justify">
-    Camada responsável por tratar serviços de "baixo nível" para o funcionamento do SO. O <strong>Núcleo</strong> é reposável pelo escalonamentos de processos, gerência de estado de cada processo (Pronto, Em Execução ou Bloqueado). É no <strong>Núcleo</strong> onde ocorre os processos de I/O e as instruções <i>Traps</i> - em processadores modernos, é exigido o uso de instruções privilegiadas do <code>Modo Núcleo</code> para fazer interrupões. Nele acontece toda a manipulção e a transição de menssagens entre processos (Pipes). É importante ressaltar que o tratamento de menssagens exige localizar os buffers de envio e recepção na memória física e copiar bytes do remetente para o destinatário.<br>
+    Camada responsável por tratar serviços de "baixo nível" para o funcionamento do SO. O <strong>Núcleo</strong> é reposável pelo escalonamentos de processos, gerência de estado de cada processo (Pronto, Em Execução ou Bloqueado). É no <strong>Núcleo</strong> onde ocorre os processos de I/O (Input/Output) e as instruções <i>Traps</i> - em processadores modernos, é exigido o uso de instruções privilegiadas do <code>Modo Núcleo</code> para fazer interrupões. Nele acontece toda a manipulção e a transição de menssagens entre processos (Pipes). É importante ressaltar que o tratamento de menssagens exige localizar os buffers de envio e recepção na memória física e copiar bytes do remetente para o destinatário.<br>
     A <strong>Tarefa de Relógio</strong> é como se fosse um <i>Driver</i>, pois se comunica com o Hardware, onde é gerado sinais de temporização. Entretanto, essa tarefa não é acessível a nível de usuário. A comunião é feita apenas com o <strong>Núcleo</strong>.
     <i>Drivers</i> e <i>Serviços de Servidor</i> necessitam de um ponte direta com o <strong>Núcleo</strong>. O papel da parte de <strong>Tarefa de Sistema</strong> é criar esta ponte privilegiada para comunicação, permitindo assim, ler e escrever em portas de E/S, copiar dados entre espaços de endereçamento e etc.
   </p>
 
-> Grande parte do <code>Modo Núcleo</code> é escrito em _Linguagem C_. Contudo, as partes que trabalham diretamente com o Hardware - baixo nível - como interrupções, chaveamento de processos, endereçamento de memória e MMU, são escritos em <i>Assembly</i>.
+> Grande parte do ```Modo Núcleo``` é escrito em _Linguagem C_. Contudo, as partes que trabalham diretamente com o Hardware - baixo nível - como interrupções, chaveamento de processos, endereçamento de memória e MMU, são escritos em <i>Assembly</i>.
   
   
   <strong>
   <li>
-      Drivers:
+      Drivers de Dispositivo:
     </li>
   </strong>
-  <p align="justify">
-    Todos os processos de I/O (Input/Output) estão nesta camada. O Disco, o Terminal, a Placa de Rede (Minix3 possui suporte a redes TCP/IP) e Relógios. Estes dispositivos em outros Sitemas Operacionais, são conhecidos como Drives de Dispositivo. No Minix, todos os processos desta camadas, estão ligados aos processos da primeira camada - ligados por código. A camada 1 e 2 juntas formam um programa único, chamado KERNEL.
-  </p>
+  
+  A camada de _Drivers_ tem o privilégio total de acesso ao **Núcleo** por meio das _Tarefas de Sistema_. É dessa forma que, cada tipo de dispositivo, incluindo discos, impressoras, terminais(TTY) e interfaces de rede se comunicam com o Hardware. Se outros dispositivos de I/O estiverem presentes, também será necessário um driver para cada um deles. Os _drivers_ de dispositivo também podem fazer outras chamadas de núcleo, como solicitar que dados lidos recentemente sejam copiados para o espaço de endereçamento de um processo diferente.
+> A camada 1 e 2 são dependentes, para que as camadas acima funcionem corretamente. Por isso, as duas juntas formam  o **KERNEL**.
   
    <strong>
   <li>
-      Servidor:
+      Processos de Servidor:
     </li>
   </strong>
-  <p align="justify">
-    Esta camada é a responsável por toda a parte de gerenciamento de requisicões da camada de usuário. É ela que fornece os serviços não visíveis que são úteis para os processos de usuário. Como gerenciamento de memória e sistema de arquivos (FS). É a camada de Processos de Servidor que faz a ponte entre as camadas 1 e 2 com os serviços o que são ou não visíveis para o usuário. 
-  </p>
-  
+
+  Esta camada é a responsável por toda a parte de gerenciamento de requisicões da camada de usuário. É ela que fornece os serviços não visíveis que são úteis para os processos de usuário. Como _Gerenciamento de Processos (PM – Process Manager)_ - executa todas as chamadas de sistema do MINIX 3 que envolvem iniciar ou interromper a execução de processo, como fork, exec e exit, assim como chamadas de sistema relacionadas a sinais, como alarm e kill, que podem alterar o estado de execução de um processo -, _Sistema de Arquivos (FS – File System)_ - executa todas as chamadas de sistema de arquivo, como read, mount e chdir. O _Servidor de Informações (IS – Information Server)_ trata de tarefas como, fornecer informações de depuração e status sobre outros drivers e servidores. Há outros tipos de servidor, como o _Servidor de Rede_ - não podem fazer operações de I/O diretamente, mas podem se comunicar com drivers para solicitá-las.
+
+  > A camada de Servidores é de grande importância, uma vez que ela é vísivel a nível de usuário e permite fazer ligaões com as camadas de baixo.
+
+
    <strong>
   <li>
-      Usuário:
+      Processos de Usuário:
     </li>
   </strong>
-  <p align="justify">
-    Na quarta e ultima camada, que é a de mais "alto nível", temos todos os programas que, para funcionarem, utilizam os serviços fornecidos pela camada de Servidor. Como o intepretador de comando - no caso do Minix, é o Shell -, editores de texto, compiladores (cc, gcc, g++, perl, python...etc) entre outros programas a nível de usuário.
-  </p>
+  
+  Na quarta e ultima camada, que é a de mais "alto nível", temos todos os programas que, para funcionarem, utilizam os serviços fornecidos pela camada de Servidor. Como o intepretador de comando - no caso do Minix, é o Shell -, editores de texto, compiladores (cc, gcc, g++, perl, python...etc) entre outros programas a nível de usuário.
+
   
   </ol>
   
