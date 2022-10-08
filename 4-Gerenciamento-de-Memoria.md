@@ -46,7 +46,24 @@ A parte do sistema operacional que gerencia a hierarquia de memória é chamada 
 
 > Uma desvantagem desse esquema é a necessidade de efetuar uma adição e uma comparação em cada referência de memória. As comparações podem ser feitas rapidamente, mas as adições são lentas, devido ao tempo de propagação do transporte, a não ser que sejam usados circuitos de adição especiais.
 
+## Swapping
+
+Com um sistema de lotes, organizar a memória em partições fixas é simples e eficiente. Cada job é carregado em uma partição quando chega no começo da fila. O job permanece na memória até que tenha terminado. Contanto que jobs suficientes possam ser mantidos em memória para conservar a CPU ocupada o tempo todo, não há porque usar algo mais complicado.
+
+> Com sistemas de compartilhamento de tempo a situação é diferente. Às vezes, não há memória principal suficiente para conter todos os processos correntemente ativos, de modo que os processos excedentes devem ser mantidos no disco e trazidos para execução dinamicamente.
+
+- `swapping` -> consiste em trazer cada processo em sua totalidade, executá-lo por algum tempo e, então, colocá-lo de volta no disco
+
+- `memória virtual` -> permite que os programas sejam executados mesmo quando estão apenas parcialmente na memória principal
+
+- O funcionamento de um sistema de swapping está ilustrado na Figura 4-3. Inicialmente, apenas o processo A está na memória. Então, os processos B e C são criados ou recuperados do disco. Na Figura 4-3(d), A é enviado para o disco. Então, D entra e B sai. Finalmente, A entra outra vez. Como A está agora em um local diferente, os endereços contidos nele devem ser realocados, ou pelo software, quando ele é colocado na memória, ou (mais provavelmente) pelo hardware, durante a execução do programa.
+
+> A principal diferença entre as partições fixas da Figura 4-2 e as partições variáveis da Figura 4-3 é que, nestas, o número, a posição e o tamanho das partições variam dinamicamente à medida que os processos entram e saem, ao passo que, nas primeiras, as partições são fixas. A flexibilidade de não estar vinculado a uma determinada partição, que pode ser grande ou pequena demais, melhora a utilização da memória, mas também complica a alocação e a liberação da memória, assim como seu monitoramento.
+
+![Scrennshot](imgs/fig4-3.png "fig4-3")
+
 ## Imagens Livro Tanenbaum
 
 - Figura 4-1 -> pag 350
 - Figura 4-2 -> pag 351
+- Figura 4-3 -> pag 354
