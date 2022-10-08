@@ -121,7 +121,7 @@ servers/ – camada 3 (gerenciador de processos, sistema de arquivos, outros ser
 
 > O escalonamento em cada fila é _round-robin_. Se um processo em execução utiliza seu _quantum_, ele é movido para o final de sua fila e recebe um novo _quantum_. Entretanto, quando um processo bloqueado é despertado, se tiver sobrado uma parte de seu _quantum_ quando foi bloqueado, ele é posto no início de sua fila. Isto é, ele não recebe um novo _quantum_ completo; ele recebe apenas o que restava quando foi bloqueado.
 
-` O processo IDLE está sempre pronto e fi ca na fi la de prioridade mais baixa. Se todas as filas de prioridade mais alta estiverem vazias, o processo IDLE será executado.`
+` O processo IDLE está sempre pronto e fica na fila de prioridade mais baixa. Se todas as filas de prioridade mais alta estiverem vazias, o processo IDLE será executado.`
 
 ![Scrennshot](imgs/fig2-43.png "fig2-43")
 
@@ -129,3 +129,4 @@ servers/ – camada 3 (gerenciador de processos, sistema de arquivos, outros ser
 
 - Figura 2-29 -> pag 120
 - Figura 2-30 -> pag 125
+- Figura 2-43 -> pag 182
