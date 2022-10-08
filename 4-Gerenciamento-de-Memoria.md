@@ -13,3 +13,13 @@ A parte do sistema operacional que gerencia a hierarquia de memória é chamada 
 - O esquema de gerenciamento de memória mais simples possível é executar apenas um programa por vez, compartilhando a memória entre esse programa e o sistema operacional. Três variações sobre esse tema aparecem na Figura 4-1
 
 ![Scrennshot](imgs/fig4-1.png "fig4-1")
+
+- O sistema operacional pode estar na parte inferior da memória na RAM (Random Access Memory – memória de acesso aleatório), como se vê na Figura 4-1(a)
+
+- Pode estar na ROM (Read-Only Memory – memória somente de leitura), na parte superior da memória, como se vê na Figura 4-1(b)
+
+- Ou os drivers de dispositivo podem estar na parte superior da memória em uma ROM e o restante do sistema na RAM abaixo dela, como se vê na Figura 4-1(c)
+
+> O primeiro modelo foi usado inicialmente em computadores de grande porte e em minicomputadores, mas hoje em dia raramente é usado. O segundo modelo é usado em alguns palmtops e em sistemas embarcados. O terceiro modelo foi usado pelos primeiros computadores pessoais (por exemplo, executando MS-DOS), onde a parte do sistema que fica na ROM é chamada de BIOS (Basic Input Output System-sistema básico de entrada e saída).
+
+> Quando o sistema é organizado dessa maneira, apenas um processo por vez pode estar em execução. Assim que o usuário digita um comando, o sistema operacional copia o programa solicitado do disco para a memória e o executa. Quando o processo termina, o sistema operacional exibe um caractere de aviso e espera por um novo comando. Ao receber o comando, ele carrega um novo programa na memória, sobrescrevendo o primeiro.
