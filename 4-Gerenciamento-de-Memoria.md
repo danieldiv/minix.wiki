@@ -88,6 +88,19 @@ Com um sistema de lotes, organizar a memória em partições fixas é simples e 
 
 > O principal problema disso é que, quando for decidido trazer um processo de _k_ unidades para a memória, o gerenciador de memória deverá pesquisar o mapa de bits para encontrar uma sequência de _k_ bits em 0 consecutivos no mapa.
 
+### Gerenciamento de memória com listas encadeadas
+
+- Outra maneira de monitorar a memória é manter uma lista encadeada de segmentos de memória alocados e livres, onde um segmento é um processo ou uma lacuna entre dois processos. A memória da Figura 4-5(a) está representada na Figura 4-5(c) como uma lista encadeada de segmentos.
+
+- Possui quatro combinações
+  - `Figura 4-6(a)` -> atualizar a lista exige substituir um P por um L.
+  - `Figura 4-6(b)` e também `Figura 4-6(c)` -> duas entradas são aglutinadas em uma e a lista se torna uma única entrada mais curta.
+  - `Figura 4-6(d)` -> três entradas são aglutinadas e dois itens são removidos da lista.
+
+> Como a entrada da tabela de processos referente ao processo que está terminando normalmente apontará para a entrada na lista do próprio processo, pode ser mais conveniente ter uma lista duplamente encadeada, em vez da lista encadeada simples da Figura 4-5(c).
+
+![Scrennshot](imgs/fig4-6.png "fig4-6")
+
 ## Imagens Livro Tanenbaum
 
 - Figura 4-1 -> pag 350
@@ -95,3 +108,4 @@ Com um sistema de lotes, organizar a memória em partições fixas é simples e 
 - Figura 4-3 -> pag 354
 - Figura 4-4 -> pag 355
 - Figura 4-5 -> pag 356
+- Figura 4-6 -> pag 356
