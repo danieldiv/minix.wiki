@@ -62,8 +62,23 @@ Com um sistema de lotes, organizar a memória em partições fixas é simples e 
 
 ![Scrennshot](imgs/fig4-3.png "fig4-3")
 
+- Quando o _swapping_ cria várias lacunas na memória, é possível combiná-las em apenas uma lacuna grande, movendo todos os processos o mais para baixo possível. Essa técnica é conhecida como **compactação de memória**. Normalmente ela não é feita porque exige muito tempo de CPU.
+
+- Um ponto que merece ser considerado é a quantidade de memória que deve ser alocada para um processo quando ele é criado ou recuperado do disco. Se os processos são criados com um tamanho fixo que nunca muda, então a alocação é simples: o sistema operacional aloca exatamente o que é necessário, nem mais nem menos.
+
+- Entretanto, se os segmentos de dados dos processos podem crescer, por exemplo, pela alocação dinâmica de memória a partir de um _heap_, se houver uma lacuna adjacente ao processo, ela poderá ser alocada e o processo poderá crescer utilizando a lacuna.
+
+> Se a expectativa for de que a maioria dos processos crescerá quando executados, provavelmente será uma boa idéia alocar um pouco de memória extra, quando um processo for colocado ou movido da memória, para reduzir a sobrecarga associada à movimentação ou _swapping_ de processos que não cabem mais em sua memória alocada.
+
+![Scrennshot](imgs/fig4-4.png "fig4-4")
+
+- Se os processos puderem ter dois segmentos em crescimento, por exemplo, o segmento de dados sendo usado como _heap_ para variáveis alocadas e liberadas dinamicamente e um segmento de pilha para as variáveis locais e endereços de retorno, sugere-se uma organização alternativa, a saber, a da Figura 4-4(b).
+
+- Nessa figura, vemos que cada processo ilustrado tem uma pilha, no início de sua memória alocada, que está crescendo para baixo, e um segmento de dados imediatamente após o texto do programa, que está crescendo para cima. A memória entre eles pode ser usada por qualquer um dos dois segmentos. Se ela acabar, um dos dois processos terá de ser movido para uma lacuna com espaço suficiente, sendo retirado da memória até que uma lacuna grande o bastante possa ser criada, ou ser eliminado.
+
 ## Imagens Livro Tanenbaum
 
 - Figura 4-1 -> pag 350
 - Figura 4-2 -> pag 351
 - Figura 4-3 -> pag 354
+- Figura 4-4 -> pag 355
