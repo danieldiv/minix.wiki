@@ -141,6 +141,8 @@ A idéia básica por trás da memória virtual é que o tamanho combinado do pro
 
 - Como temos apenas oito quadros de página, apenas oito páginas virtuais da Figura 4-8 são mapeadas na memória física. As outras, mostradas como um X na figura, não são mapeadas. No hardware real, um **bit presente/ausente** monitora quais páginas estão fisicamente presentes na memória.
 
+### Tabelas de página
+
 ![Scrennshot](imgs/fig4-9.png "fig4-9")
 
 > endereço virtual, 8196 (0010000000000100, em binário)
@@ -157,4 +159,4 @@ A idéia básica por trás da memória virtual é que o tamanho combinado do pro
 - Figura 4-6 -> pag 356
 - Figura 4-7 -> pag 359
 - Figura 4-8 -> pag 360
-- Figura 4-8 -> pag 362
+- Figura 4-9 -> pag 362
