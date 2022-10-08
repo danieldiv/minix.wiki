@@ -1,4 +1,5 @@
-# Visão geral dos processos no Minix 3
+<div align="justify">
+  # Visão geral dos processos no Minix 3
 
 Ao contrário do UNIX, cujo núcleo é um programa monolítico e não dividido em módulos, o MINIX 3 é uma coleção de processos que se comunicam entre si e também com processos de usuário, utilizando uma única primitiva de comunicação entre processos - a passagem de mensagens. Esse projeto proporciona uma estrutura mais flexível e modular, tornando fácil, por exemplo, substituir o sistema de arquivos inteiro por outro completamente diferente, sem nem mesmo precisar recompilar o núcleo.
 
@@ -15,7 +16,7 @@ Conforme a Figura 2-29:
  <ol>
  <strong>
     <li>
-      <h3>Núcleo<h3>
+      Núcleo
     </li>
   </strong>
   <p align="justify">
@@ -24,9 +25,7 @@ Conforme a Figura 2-29:
     <i>Drivers</i> e <i>Serviços de Servidor</i> necessitam de um ponte direta com o <strong>Núcleo</strong>. O papel da parte de <strong>Tarefa de Sistema</strong> é criar esta ponte privilegiada para comunicação, permitindo assim, ler e escrever em portas de E/S, copiar dados entre espaços de endereçamento e etc.
   </p>
 
-  <p align="justify">
-    Grande parte do <code>Modo Núcleo</code> é escrito em <i>Linguagem C</i>. Contudo, as partes que trabalham diretamente com o Hardware - baixo nível - como interrupções, chaveamento de processos, endereçamento de memória e MMU, são escritos em <i>Assembly</i>.
-  </p>
+> Grande parte do <code>Modo Núcleo</code> é escrito em _Linguagem C_. Contudo, as partes que trabalham diretamente com o Hardware - baixo nível - como interrupções, chaveamento de processos, endereçamento de memória e MMU, são escritos em <i>Assembly</i>.
   
   
   <strong>
@@ -201,3 +200,5 @@ servers/ – camada 3 (gerenciador de processos, sistema de arquivos, outros ser
 - Figura 2-29 -> pag 120
 - Figura 2-30 -> pag 125
 - Figura 2-43 -> pag 182
+
+</div>
