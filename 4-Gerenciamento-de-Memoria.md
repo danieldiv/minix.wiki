@@ -76,9 +76,22 @@ Com um sistema de lotes, organizar a memória em partições fixas é simples e 
 
 - Nessa figura, vemos que cada processo ilustrado tem uma pilha, no início de sua memória alocada, que está crescendo para baixo, e um segmento de dados imediatamente após o texto do programa, que está crescendo para cima. A memória entre eles pode ser usada por qualquer um dos dois segmentos. Se ela acabar, um dos dois processos terá de ser movido para uma lacuna com espaço suficiente, sendo retirado da memória até que uma lacuna grande o bastante possa ser criada, ou ser eliminado.
 
+### Gerenciamento de memória com mapas de bits
+
+- Quando a memória é atribuída dinamicamente, o sistema operacional precisa gerenciá-la. Em termos gerais, há duas maneiras de monitorar a utilização da memória: **mapas de bits** e **listas de regiões livres**.
+
+- `mapa de bits` -> A memória é dividida em unidades de alocação, talvez tão pequenas quanto algumas palavras e talvez tão grandes quanto vários quilobytes. Há um bit no mapa de bits, correspondendo a cada unidade de alocação, que é 0 se a unidade estiver livre e 1 se estiver ocupada (ou vice-versa). A Figura 4-5 mostra parte da memória e o mapa de bits correspondente.
+
+> Um mapa de bits proporciona uma maneira simples de monitorar palavras de memória em uma quantidade fixa de memória, pois o tamanho do mapa de bits depende apenas do tamanho da memória e da unidade de alocação.
+
+> O principal problema disso é que, quando for decidido trazer um processo de _k_ unidades para a memória, o gerenciador de memória deverá pesquisar o mapa de bits para encontrar uma sequência de _k_ bits em 0 consecutivos no mapa.
+
+![Scrennshot](imgs/fig4-5.png "fig4-5")
+
 ## Imagens Livro Tanenbaum
 
 - Figura 4-1 -> pag 350
 - Figura 4-2 -> pag 351
 - Figura 4-3 -> pag 354
 - Figura 4-4 -> pag 355
+- Figura 4-5 -> pag 356
