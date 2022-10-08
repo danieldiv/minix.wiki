@@ -139,6 +139,14 @@ A idéia básica por trás da memória virtual é que o tamanho combinado do pro
 
 > As transferências entre a memória RAM e o disco são sempre feitas em unidades de uma página.
 
+- Como temos apenas oito quadros de página, apenas oito páginas virtuais da Figura 4-8 são mapeadas na memória física. As outras, mostradas como um X na figura, não são mapeadas. No hardware real, um **bit presente/ausente** monitora quais páginas estão fisicamente presentes na memória.
+
+![Scrennshot](imgs/fig4-9.png "fig4-9")
+
+> endereço virtual, 8196 (0010000000000100, em binário)
+
+> com 12 bits para o deslocamento, é possivel endereçar todos os 4096 bytes dentro de uma página
+
 ## Imagens Livro Tanenbaum
 
 - Figura 4-1 -> pag 350
@@ -149,3 +157,4 @@ A idéia básica por trás da memória virtual é que o tamanho combinado do pro
 - Figura 4-6 -> pag 356
 - Figura 4-7 -> pag 359
 - Figura 4-8 -> pag 360
+- Figura 4-8 -> pag 362
