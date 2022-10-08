@@ -115,6 +115,30 @@ Com um sistema de lotes, organizar a memória em partições fixas é simples e 
 
 ## Memória virtual
 
+A idéia básica por trás da memória virtual é que o tamanho combinado do programa, dos dados e da pilha pode exceder a quantidade de memória física disponível para eles. O sistema operacional mantém na memória principal as partes do programa correntemente em uso e o restante no disco.
+
+### Paginação
+
+- A maioria dos sistemas de memória virtual usa uma técnica chamada **paginação**. Em qualquer computador, existe um conjunto de endereços de memória que os programas podem gerar. Quando um programa usa uma instrução como `MOV REG,1000` ele faz isso para copiar o conteúdo do endereço de memória 1000 em REG (ou vice-versa, dependendo do computador). Os endereços podem ser gerados usando-se indexação, registradores de base, registradores de segmento e outras maneiras.
+
+![Scrennshot](imgs/fig4-7.png "fig4-7")
+
+> Quando é usada memória virtual, os endereços virtuais não vão diretamente para o barramento da memória. Em vez disso, eles vão para uma **MMU** (**Memory Management Unit** – unidade de gerenciamento de memória) que faz o mapeamento dos endereços virtuais em endereços físicos de memória, como ilustrado na Figura 4-7.
+
+![Scrennshot](imgs/fig4-8.png "fig4-8")
+
+- O espaço de endereçamento virtual é dividido em unidades chamadas **páginas**. As unidades correspondentes na memória física são chamadas de **quadros de página**.
+
+> As páginas e os quadros de página têm sempre o mesmo tamanho.
+
+- Figura 4-8
+  - `32 KB` de memória física
+  - `64 KB` de espaço de endereçamento virtual
+  - `16` paginas virtuais
+  - `8` quadros de página
+
+> As transferências entre a memória RAM e o disco são sempre feitas em unidades de uma página.
+
 ## Imagens Livro Tanenbaum
 
 - Figura 4-1 -> pag 350
@@ -123,3 +147,5 @@ Com um sistema de lotes, organizar a memória em partições fixas é simples e 
 - Figura 4-4 -> pag 355
 - Figura 4-5 -> pag 356
 - Figura 4-6 -> pag 356
+- Figura 4-7 -> pag 359
+- Figura 4-8 -> pag 360
