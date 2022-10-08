@@ -82,11 +82,11 @@ Com um sistema de lotes, organizar a memória em partições fixas é simples e 
 
 - `mapa de bits` -> A memória é dividida em unidades de alocação, talvez tão pequenas quanto algumas palavras e talvez tão grandes quanto vários quilobytes. Há um bit no mapa de bits, correspondendo a cada unidade de alocação, que é 0 se a unidade estiver livre e 1 se estiver ocupada (ou vice-versa). A Figura 4-5 mostra parte da memória e o mapa de bits correspondente.
 
+![Scrennshot](imgs/fig4-5.png "fig4-5")
+
 > Um mapa de bits proporciona uma maneira simples de monitorar palavras de memória em uma quantidade fixa de memória, pois o tamanho do mapa de bits depende apenas do tamanho da memória e da unidade de alocação.
 
 > O principal problema disso é que, quando for decidido trazer um processo de _k_ unidades para a memória, o gerenciador de memória deverá pesquisar o mapa de bits para encontrar uma sequência de _k_ bits em 0 consecutivos no mapa.
-
-![Scrennshot](imgs/fig4-5.png "fig4-5")
 
 ## Imagens Livro Tanenbaum
 
