@@ -23,3 +23,20 @@ A parte do sistema operacional que gerencia a hierarquia de memória é chamada 
 > O primeiro modelo foi usado inicialmente em computadores de grande porte e em minicomputadores, mas hoje em dia raramente é usado. O segundo modelo é usado em alguns palmtops e em sistemas embarcados. O terceiro modelo foi usado pelos primeiros computadores pessoais (por exemplo, executando MS-DOS), onde a parte do sistema que fica na ROM é chamada de BIOS (Basic Input Output System-sistema básico de entrada e saída).
 
 > Quando o sistema é organizado dessa maneira, apenas um processo por vez pode estar em execução. Assim que o usuário digita um comando, o sistema operacional copia o programa solicitado do disco para a memória e o executa. Quando o processo termina, o sistema operacional exibe um caractere de aviso e espera por um novo comando. Ao receber o comando, ele carrega um novo programa na memória, sobrescrevendo o primeiro.
+
+## Multiprogramação com partições fixas
+
+- A não ser em sistemas embarcados muito simples, a monoprogramação dificilmente é usada hoje em dia. A maioria dos sistemas modernos permite que vários processos sejam executados ao mesmo tempo.
+
+- A maneira mais fácil de obter multiprogramação é simplesmente dividir a memória em até n partições (possivelmente de tamanhos diferentes). Esse particionamento pode ser feito manualmente, por exemplo, quando o sistema é inicializado.
+
+![Scrennshot](imgs/fig4-2.png "fig4-2")
+
+- A desvantagem de ordenar os _jobs_ recebidos em filas separadas se torna evidente quando a fila de uma partição grande está vazia, mas a de uma partição pequena está cheia, como acontece nas partições 1 e 3 da Figura 4-2(a). Aqui, os _jobs_ pequenos têm de esperar para entrar na memória, mesmo havendo muita memória livre.
+
+- Uma organização alternativa é manter uma única fila, como na Figura 4-2(b). Quando uma partição fica livre, o job mais próximo do início da fila, e que caiba na partição vazia, poderia ser carregado nessa partição e executado. Como é indesejável desperdiçar uma partição grande com um job pequeno, uma estratégia diferente é, quando uma partição ficar livre, pesquisar a fila de entrada inteira e escolher o maior job que caiba nela.
+
+## Imagens Livro Tanenbaum
+
+- Figura 4-1 -> pag 350
+- Figura 4-2 -> pag 351
