@@ -15,7 +15,7 @@ Conforme a Figura 2-29:
  <ol>
  <strong>
     <li>
-      Núcleo
+      <h3>Núcleo<h3>
     </li>
   </strong>
   <p align="justify">
@@ -25,7 +25,7 @@ Conforme a Figura 2-29:
   </p>
 
   <p align="justify">
-    Grande parte do <code>Modo Núcleo</code> é escrito em <i>Linguagem C</i>. Contudo, as partes que trabalham diretamente com o Hardware - baixo nível - como interrupções, chaveamento de processos e endereçamento de memória são escritos em <i>Assembly</i>.
+    Grande parte do <code>Modo Núcleo</code> é escrito em <i>Linguagem C</i>. Contudo, as partes que trabalham diretamente com o Hardware - baixo nível - como interrupções, chaveamento de processos, endereçamento de memória e MMU, são escritos em <i>Assembly</i>.
   </p>
   
   
