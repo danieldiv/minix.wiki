@@ -242,7 +242,7 @@ Quando ocorre uma falta de página, o sistema operacional precisa escolher uma p
 
 - O PM mantém uma lista de lacunas ordenadas pelo endereço numérico de memória. Quando é necessária memória, seja devido a uma chamada de sistema fork ou exec, a lista de lacunas é pesquisada usando o algoritmo do primeiro que couber, em busca de uma lacuna que seja suficientemente grande. Sem swapping, o processo carregado em memória permanece exatamente no mesmo lugar durante sua execução inteira. Ele nunca é movido para outro lugar na memória nem sua área de memória alocada jamais aumenta ou diminui.
 
-> O PM não faz parte do núcleo. Em vez disso, ele é um processo executado em espaço de usuário e se comunica com o núcleo por meio do mecanismo de mensagens padrão.
+> O PM não faz parte do núcleo. Em vez disso, ele é um processo executado em espaço de usuário e se comunica com o núcleo por meio do mecanismo de mensagens padrão. A posição do PM aparece na Figura [2-29](https://github.com/danieldiv/minix/wiki/3-Processos-no-Minix).
 
 - Retirar o gerenciador de processos do núcleo é um exemplo da separação de **política** e **mecanismo**.
 
