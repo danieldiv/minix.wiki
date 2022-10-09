@@ -1,0 +1,11 @@
+<div align="justify">
+
+- O trabalho proposto refere-se ao método de escalonamento de processos implementado no MINIX 3, e resume-se a explicá-lo, analisando o código em que é implementado, e alterá-lo, recompilando o kernel do sistema.
+
+- No entanto não foi possível realizar a compilação do sistema, e usando como base o livro do MINIX para realizar pesquisas notamos que todos os códigos apresentados no mesmo encontra-se desatualizados, o que dificulta todo o processo de modificações. Com base nas pesquisas realizadas propôs-se alterar o código do MINIX3 a fim de mudar a sua política de escalonamento para o agendamento por sorteio. De forma geral, esse método aloca vários “tickets” para processos que variam de acordo com prioridades, tempos de execução conhecidos ou estimados, entre outros. Quando deve-se executar um processo, sorteia-se um tíquete, e os que tiverem mais quantidades terão maior possibilidade de serem sorteados.
+
+- Para implementar tal política no MINIX3, mantivemos método de atribuição de prioridades definido na função “sched”, mas a função “pick_proc” foi modificada para que a mesma pudesse implementar o método de sorteio baseado na distribuição de bilhetes. Para a distribuição de bilhetes, ainda leva-se em conta a prioridade do processo, de modo que processos com maior prioridade ganham maior número de bilhetes. É definido o número de bilhetes para cada fila de prioridade “i” (n_tickets_i = (16 - prioridade_i) \* n_processos_i). Somam-se os valores de todas as filas, e faz-se um sorteio de 1 até o resultado da soma. Percorrem-se os níveis até encontrar a fila a que pertence o número sorteado (subtraindo o número sorteado de n_tickets_i), e identifica-se o processo da fila que foi sorteado (dividindo o número sorteado pelo número de bilhetes de cada processo da fila). A última fila, a de IDLE, não entra no sorteio, pois só deve ser acionada quando não houver outros processos nas filas. Resumindo, processos com maior prioridade recebem mais bilhetes e têm maior probabilidade de serem sorteados. A ordenação da fila serve apenas para identificação do processo dentro de um mesmo nível de prioridade, tais processos têm a mesma chance de serem sorteados, pois recebem o mesmo número de bilhetes.
+
+![ScreenShot](imgs/modificacao.png "modificacao")
+
+</div>
