@@ -273,8 +273,6 @@ Quando ocorre uma falta de página, o sistema operacional precisa escolher uma p
 
 ### Processos na memória
 
-## Imagens Livro Tanenbaum
-
 > src/ = src/minix
 
 - A tabela de processos do PM é chamada mproc e sua definição é dada em `src/servers/pm/mproc.h`
@@ -306,6 +304,8 @@ Quando ocorre uma falta de página, o sistema operacional precisa escolher uma p
 - Quando um comando é digitado no terminal, o _shell_ cria um novo processo, o qual executa então o comando solicitado. Seria possível ter uma única chamada de sistema para executar as operações fork e exec simultaneamente, mas elas foram fornecidas como duas chamadas distintas por um motivo muito bom: facilitar a implementação de redirecionamento de E/S. Quando o _shell_ cria um outro processo, se a entrada padrão é redirecionada, o filho a fecha e, então, abre uma nova entrada padrão, antes de executar o comando. Dessa maneira, o processo recentemente iniciado herda a entrada padrão redirecionada. A saída padrão é tratada da mesma maneira.
 
 > Exec é a chamada de sistema mais complexa no MINIX 3. Ela precisa substituir a imagem de memória corrente por uma nova, incluindo a configuração de uma nova pilha. Evidentemente, a nova imagem deve ser um arquivo binário executável.
+
+## Imagens Livro Tanenbaum
 
 - Figura 4-1 -> pag 350
 - Figura 4-2 -> pag 351
