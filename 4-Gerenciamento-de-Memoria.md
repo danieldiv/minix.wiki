@@ -295,6 +295,8 @@ Quando ocorre uma falta de página, o sistema operacional precisa escolher uma p
 
 - Quando processos são criados ou destruídos, memória deve ser alocada ou liberada. Além disso, a tabela de processos deve ser atualizada, incluindo as partes mantidas pelo núcleo e pelo sistema de arquivos. O gerenciador de processos coordena toda essa atividade. A criação de processos é feita por `fork` e executada na série de etapas mostradas na Figura 4-36.
 
+![Scrennshot](imgs/fig4-36.png "fig4-36")
+
 > Um processo que saiu ou foi eliminado, mas cujo pai (ainda) não executou uma operação wait para ele, entra em uma espécie de animação suspensa, às vezes conhecida como **estado zumbi**
 
 - Quando o pai finalmente executa a operação wait, a entrada da tabela de processos é liberada e o sistema de arquivos e o núcleo são informados.
