@@ -156,6 +156,119 @@ A idéia básica por trás da memória virtual é que o tamanho combinado do pro
 1. A tabela de páginas pode ser extremamente grande.
 2. O mapeamento deve ser rápido.
 
+> Solução para problema 1 -> Tabelas de página multinível
+
+## Algoritimos de substituição de página
+
+Quando ocorre uma falta de página, o sistema operacional precisa escolher uma página para remover da memória, para liberar espaço para a página que precisa ser trazida. Se a página a ser removida tiver sido modificada enquanto estava na memória, ela deverá ser escrita no disco para atualizar sua cópia no disco.
+
+> Semelhante quando a cache esta cheia e precisa escolher algum bloco para remover
+
+### O algoritmo de substituição de página ótimo
+
+- Uma dessas páginas será referenciada na próxima instrução (a página que contém essa instrução). Eventualmente, as outras páginas só serão referenciadas daqui a 10, 100 ou talvez 1000 instruções. Cada página pode ser rotulada com o número de instruções que serão executadas antes que a página seja referenciada pela primeira vez.
+
+> Problema: o sistema operacional não tem como saber quando cada uma das páginas será referenciada no futuro
+
+- Para permitir que o sistema operacional reúna estatísticas úteis a respeito de quais páginas estão sendo utilizadas e quais não, a maioria dos computadores com memória virtual tem dois bits de status associados a cada página. O bit R é ativado quando a página é referenciada (lida ou escrita). O bit M é ativado quando a página é escrita (isto é, modificada).
+
+- Quando ocorre uma falta de página, o sistema operacional inspeciona todas as páginas e as divide em quatro categorias, baseadas nos valores correntes de seus bits R e M:
+
+> Classe 0: não referenciada, não modificada.
+>
+> Classe 1: não referenciada, modificada.
+>
+> Classe 2: referenciada, não modificada.
+>
+> Classe 3: referenciada, modificada.
+
+`O algoritmo NRU (Not Recently Used – não utilizada recentemente) remove aleatoriamente uma página da classe não-vazia de numeração mais baixa.`
+
+### O algoritmo de substituição de página FIFO (primeira a entrar, primeira a sair)
+
+- O sistema operacional mantém uma lista de todas as páginas correntemente na memória, com a página que está no início da lista sendo a mais antiga e a página que está no fim, sendo a que chegou mais recentemente.
+
+> Problema -> pode remover qualquer coisa
+
+### O algoritmo de substituição de página segunda chance
+
+- Uma modificação simples no algoritmo FIFO, que evita o problema de jogar fora uma página muito utilizada, é inspecionar o bit R da página mais antiga. Se ele for 0, a página é antiga e não utilizada; portanto, é substituída imediatamente. Se o bit R é 1, o bit é zerado, a página é colocada no final da lista de páginas e seu tempo de carga é atualizado como se ela tivesse acabado de chegar na memória. Então, a pesquisa continua.
+
+> Ineficiente
+
+### O algoritmo do relógio para substituição de página
+
+- Um ponteiro aponta para a página mais antiga.
+
+![Scrennshot](imgs/fig4-15.png "fig4-15")
+
+> Quando ocorre uma falta de página, a página que está sendo apontada pelo ponteiro é inspecionada. Se seu bit R for 0, a página será substituída, a nova página será inserida no relógio em seu lugar e o ponteiro avançará uma posição. Se R for 1, ele será zerado e o ponteiro avançará para a próxima página. Esse processo se repete até que seja encontrada uma página com R = 0.
+
+### O algoritmo de substituição de página LRU (menos recentemente utilizada)
+
+- Uma boa aproximação do algoritmo ótimo é baseada na observação de que as páginas que foram muito utilizadas nas últimas instruções provavelmente continuarão a ser muito usadas nas seguintes. Inversamente, as páginas que não foram utilizadas por muito tempo provavelmente continuarão sem uso por mais tempo. Essa idéia sugere um algoritmo realizável: quando ocorrer uma falta de página, descartar a página que não foi utilizada por mais tempo. Essa estratégia é chamada de paginação LRU (Least Recently Used – menos recentemente utilizada).
+
+> Não é computacionalmente barato. Para implementar o algoritmo LRU completamente, é necessário manter uma lista encadeada de todas as páginas na memória, com a página mais recentemente usada no início e a página menos recentemente usada no final. A dificuldade é que a lista deve ser atualizada a cada referência de memória. Encontrar uma página na lista, excluí-la e depois movê-la para o início da lista é uma operação muito demorada, mesmo em hardware (supondo que esse hardware possa ser construído).
+
+## Segmentação
+
+- A memória virtual discutida até aqui é unidimensional, pois os endereços virtuais vão de 0 até algum endereço máximo, um endereço após o outro. Para muitos problemas, ter dois ou mais espaços de endereçamento virtuais separados pode ser muito melhor do que ter apenas um.
+
+![Scrennshot](imgs/fig4-22.png "fig4-22")
+
+- Como cada segmento constitui um espaço de endereçamento separado, diferentes segmentos podem aumentar ou diminuir independentemente, sem afetar uns aos outros. Se uma pilha em determinado segmento precisa de mais espaço de endereçamento para crescer, ela pode tê-lo, pois não há mais nada em seu espaço de endereçamento para colidir.
+
+![Scrennshot](imgs/fig4-23.png "fig4-23")
+
+### Implementação da segmentação pura
+
+- A implementação da segmentação difere da paginação de uma maneira fundamental: as páginas têm tamanho fixo e os segmentos, não. A Figura 4-24(a) mostra um exemplo de memória física contendo inicialmente cinco segmentos. Agora, considere o que acontece se o segmento 1 é eliminado e o segmento 7, que é menor, for colocado em seu lugar. Chegamos à configuração de memória da Figura 4-24(b). Entre o segmento 7 e o segmento 2 existe uma área não utilizada - isto é, uma lacuna. Então, o segmento 4 é substituído pelo segmento 5, como na Figura 4-24(c), e o segmento 3 é substituído pelo segmento 6, como na Figura 4-24(d). Depois que o sistema tiver executado por algum tempo, a memória será dividida em várias porções, algumas contendo segmentos e outras contendo lacunas. Esse fenômeno, chamado de **_checkboarding_** (formação de um tabuleiro de xadrez) ou **fragmentação externa**, desperdiça memória nas lacunas. Isso pode ser tratado com compactação, como se vê na Figura 4-24(e).
+
+![Scrennshot](imgs/fig4-24.png "fig4-24")
+
+## Visão geral do gerenciador de processos do Minix 3
+
+- O gerenciamento de memória no MINIX 3 é simples: não se utiliza paginação, também não faz _swapping_.
+
+> O código do swapping está disponível no código-fonte completo e poderia ser ativado para fazer o MINIX 3 trabalhar em um sistema com limitação de memória física.
+
+> Na prática, as memórias são tão grandes atualmente que raramente o swapping é necessário.
+
+- O gerenciador de processos manipula as chamadas de sistema relacionadas ao gerenciamento de processos. Dessas, algumas estão intimamente envolvidas com o gerenciamento de memória. As chamadas fork, exec e brk estão nessa categoria.
+
+> PM -> **_process manager_** -> **gerenciador de processos**
+
+- O PM mantém uma lista de lacunas ordenadas pelo endereço numérico de memória. Quando é necessária memória, seja devido a uma chamada de sistema fork ou exec, a lista de lacunas é pesquisada usando o algoritmo do primeiro que couber, em busca de uma lacuna que seja suficientemente grande. Sem swapping, o processo carregado em memória permanece exatamente no mesmo lugar durante sua execução inteira. Ele nunca é movido para outro lugar na memória nem sua área de memória alocada jamais aumenta ou diminui.
+
+> O PM não faz parte do núcleo. Em vez disso, ele é um processo executado em espaço de usuário e se comunica com o núcleo por meio do mecanismo de mensagens padrão. A posição do PM aparece na Figura 2-29.
+
+- Retirar o gerenciador de processos do núcleo é um exemplo da separação de **política** e **mecanismo**.
+
+> As decisões sobre qual processo será carregado na memória, e onde (política), são tomadas pelo PM. A configuração real dos mapas de memória dos processos (mecanismo) é feita pela tarefa de sistema dentro do núcleo. Essa divisão torna relativamente fácil alterar a política de gerenciamento de memória (algoritmos etc.) sem ter de modificar as camadas inferiores do sistema operacional.
+
+### Layout da memória
+
+- Os programas do MINIX 3 podem ser compilados para usar os **espaços I** (instruções-código) **e D** (dados e pilha) **combinados**, nos quais todas as partes do processo (texto, dados e pilha) compartilham um bloco de memória alocado e liberado como uma unidade. Esse era o padrão da versão original do MINIX. No MINIX 3, entretanto, o padrão é compilar programas para usar **espaços I e D separados**.
+
+- No MINIX 3, a memória de operação é alocada em duas ocasiões
+
+1. quando um processo executa um `fork`, é alocada a quantidade de memória necessária pelo filho.
+2. quando um processo altera sua imagem de memória por meio da chamada de sistema `exec`, o espaço ocupado pela imagem antiga retorna como uma lacuna para a lista de regiões livres e memória é alocada para a nova imagem.
+
+> A nova imagem pode estar em uma parte da memória diferente da memória liberada. Sua localização dependerá de onde for encontrada uma lacuna adequada. Memória também é liberada quando um processo termina, seja saindo ou sendo eliminado por um sinal.
+
+- Há um terceiro caso: um processo de sistema pode solicitar memória para seu próprio uso; por exemplo, o driver de memória pode solicitar memória para o disco de RAM. Isso só pode acontecer durante a inicialização do sistema.
+
+![Scrennshot](imgs/fig4-30.png "fig4-30")
+
+> Pode ter uma possível condição de erro pelo fato de não haver memória suficiente para executar uma operação exec
+
+> O que foi dito até aqui se aplica aos programas que foram compilados com os espaços I e D combinados. Os programas com espaços I e D separados tiram proveito de um modo de gerenciamento de memória melhorado, chamado **texto compartilhado**.
+
+- A Figura 4-31 mostra como um programa é armazenado como um arquivo de disco e como isso é transferido para o layout de memória interno de um processo do MINIX 3. O cabeçalho no arquivo de disco contém informações sobre os tamanhos das diferentes partes da imagem, assim como o tamanho total. No cabeçalho de um programa com espaços I e D comuns, um campo especifica o tamanho total das partes referentes ao texto (código) e aos dados; essas partes são copiadas diretamente na imagem da memória.
+
+![Scrennshot](imgs/fig4-31.png "fig4-31")
+
 ## Imagens Livro Tanenbaum
 
 - Figura 4-1 -> pag 350
@@ -167,5 +280,11 @@ A idéia básica por trás da memória virtual é que o tamanho combinado do pro
 - Figura 4-7 -> pag 359
 - Figura 4-8 -> pag 360
 - Figura 4-9 -> pag 362
+- Figura 4-15 -> pag 373
+- Figura 4-22 -> pag 385
+- Figura 4-23 -> pag 386
+- Figura 4-24 -> pag 387
+- Figura 4-30 -> pag 393
+- Figura 4-31 -> pag 395
 
 </div>
