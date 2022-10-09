@@ -9,8 +9,6 @@ Ao contrário do UNIX, cujo núcleo é um programa monolítico e não dividido e
 
 ![Scrennshot](imgs/fig2-29.png "fig2-29")
 
-> Gabriel, detalhar ...
-
 Conforme a Figura 2-29:
 
  <ol>
@@ -25,7 +23,7 @@ Conforme a Figura 2-29:
     <i>Drivers</i> e <i>Serviços de Servidor</i> necessitam de um ponte direta com o <strong>Núcleo</strong>. O papel da parte de <strong>Tarefa de Sistema</strong> é criar esta ponte privilegiada para comunicação, permitindo assim, ler e escrever em portas de E/S, copiar dados entre espaços de endereçamento e etc.
   </p>
 
-> Grande parte do ```Modo Núcleo``` é escrito em _Linguagem C_. Contudo, as partes que trabalham diretamente com o Hardware - baixo nível - como interrupções, chaveamento de processos, endereçamento de memória e MMU, são escritos em <i>Assembly</i>.
+> Grande parte do `Modo Núcleo` é escrito em _Linguagem C_. Contudo, as partes que trabalham diretamente com o Hardware - baixo nível - como interrupções, chaveamento de processos, endereçamento de memória e MMU, são escritos em <i>Assembly</i>.
   
   
   <strong>
@@ -47,40 +45,25 @@ Conforme a Figura 2-29:
 
   > A camada de Servidores é de grande importância, uma vez que ela é vísivel a nível de usuário e permite fazer ligaões com as camadas de baixo.
 
-
    <strong>
   <li>
       Processos de Usuário:
     </li>
   </strong>
   
-  Na quarta e ultima camada, que é a de mais "alto nível", temos todos os programas que, para funcionarem, utilizam os serviços fornecidos pela camada de Servidor. Como o intepretador de comando - no caso do Minix, é o Shell -, editores de texto, compiladores (cc, gcc, g++, perl, python...etc) entre outros programas a nível de usuário.
+  Na quarta e ultima camada, que é a de mais "alto nível", temos todos os programas que, para funcionarem, utilizam os serviços fornecidos pela camada de Servidor. Programas como o intepretador de comando - no caso do Minix, é o Shell -, editores de texto, compiladores (cc, gcc, g++, perl, python...etc) entre outros programas executvéis a nível de usuário.
+  Normalmente, um sistema em execução tem alguns processos que são ativados quando o sistema é inicializado e que são executados eternamente. Um deles é o _Init_, que estará explicado de forma completa nos tópicos abaixo. Além do _init_, muitos outros processos poderão estar em *segundo plano*, estes processos são os *Daemons*. Um bom exemplo de *Deamon* é um processo que espera dados da rede.
 
-  
+  > Somente o usuário ROOT(Admin) tem acesso "total" para fazer manipulações nas camadas inferiores, por meio dos *servidores* da camada 3.
   </ol>
   
-  <p align="justify">
-  Após entender a função de cada uma das camadas, é evidente que o Minix3 é um Sistema Operacional de acesso hierárquico - o usúario ROOT(Admin) tem o acesso total as funcionalidades de cada camada. Uma boa forma de evidenciar o acesso das camadas é por meio dos repósitorios do Minix após a sua instalação (presente no próximo tópico a baixo).<br>
-  Para acessar qualquer camada, basta estar no diretório de Usuário <code>/usr</code>. Dentro de Usuário, no diretório "Source" <code>src</code> com caminho <code>/usr/src</code> basta escolher o diretório referente a camada. Abaixo está os respectivos caminhos.<br>
 
-  </p>
-  
-  <ul>    
-    <li>
-      <code>/usr/src/kernel</code> Camada de Núcleo.
-    </li>
-   <li>
-        <code>/usr/src/drivers</code> Camada de Drivers de dispostivo.
-    </li>
-    <li>
-        <code>/usr/src/servers</code> Camada Servidor ou Serviços.
-    </li>
-  </ul>
-  
-  A camada de usuário é o proprio diretório <code>/usr</code>.<br>
-  Para mais detalhes acerca do funcionamento de cada camada, olhar o Wiki.
-
-
+  Após entender a função de cada uma das camadas, é evidente que o Minix 3 é um Sistema Operacional de acesso hierárquico. Assim, podemos fazer algumas conclusões:
+  * As três camadas acima do núcleo poderiam ser consideradas como uma só, pois o núcleo trata de todas elas fundamentalmente da mesma maneira. Cada uma delas está limitada às instruções do modo usuário e tem seu escalonamento feito pelo núcleo. Nenhuma delas pode acessar I/O diretamente. Além disso, nenhuma delas pode acessar memória fora dos seus próprio segmentos.
+  * Existe uma hierárquia de privilégio para poder acessar o **Núcleo**. Os processos da camada 2 têm a maioria dos privilégios, os da camada 3 têm alguns e os da camada 4 não têm nenhum privilégio especial.
+  * É importante saber a diferença entre chamadas de núcleo e chamadas de sistema.
+    * As chamadas de núcleo são funções de baixo nível fornecidas pela **Tarefa de sistema** para permitir que os *drivers* e servidores realizem seu trabalho.
+    * As chamadas de sistema no padrão POSIX como *read, fork e unlink*, são chamadas de alto nível e estão disponíveis para programas de usuário na camada 4.
 
 ## Gerenciamento de processos no MINIX 3
 
