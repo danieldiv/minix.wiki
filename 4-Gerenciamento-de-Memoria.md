@@ -269,7 +269,41 @@ Quando ocorre uma falta de página, o sistema operacional precisa escolher uma p
 
 ![Scrennshot](imgs/fig4-31.png "fig4-31")
 
+### Processos na memória
+
 ## Imagens Livro Tanenbaum
+
+> src/ = src/minix
+
+- A tabela de processos do PM é chamada mproc e sua definição é dada em `src/servers/pm/mproc.h`
+
+- O campo mais importante é o `array mp_seg`, que tem três entradas, para os segmentos de texto, de dados e de pilha respectivamente.
+
+> Cada entrada é uma estrutura contendo o endereço virtual, o endereço físico e o tamanho do segmento, todos medidos em clicks, em vez de bytes. O tamanho de um click depende da implementação. Nas primeiras versões do MINIX ele era de 256 bytes. Para o MINIX 3 ele tem 1024 bytes.
+
+![Scrennshot](imgs/fig4-33.png "fig4-33")
+
+![Scrennshot](imgs/fig4-34.png "fig4-34")
+
+**Texto compartilhado**
+
+- O conteúdo das áreas de dados e de pilha pertencentes a um processo pode mudar à medida que o processo executa, mas o texto (código) não muda. É comum vários processos estarem executando cópias do mesmo programa; por exemplo, vários usuários podem estar executando o mesmo shell. A eficiência da memória melhora com o uso de **texto compartilhado**. Quando a operação exec está para instanciar um processo, ela abre o arquivo que contém a imagem de disco do programa a ser carregado e lê seu cabeçalho. Se o processo usa espaços I e D separados, é feita uma pesquisa dos campos _mp_dev_, _mp_ino_ e _mp_ctime_ em cada entrada de _mproc_.
+
+> Esses campos contêm os números de dispositivo e _i-nodes_ e os estados das imagens que estão sendo executadas por outros processos. Se for encontrado na memória um processo executando o mesmo programa que está para ser carregado, não há necessidade de alocar memória para outra cópia do texto.
+
+### As chamadas de sistema FORK, EXIT e WAIT
+
+- Quando processos são criados ou destruídos, memória deve ser alocada ou liberada. Além disso, a tabela de processos deve ser atualizada, incluindo as partes mantidas pelo núcleo e pelo sistema de arquivos. O gerenciador de processos coordena toda essa atividade. A criação de processos é feita por `fork` e executada na série de etapas mostradas na Figura 4-36.
+
+> Um processo que saiu ou foi eliminado, mas cujo pai (ainda) não executou uma operação wait para ele, entra em uma espécie de animação suspensa, às vezes conhecida como **estado zumbi**
+
+- Quando o pai fi nalmente executa a operação wait, a entrada da tabela de processos é liberada e o sistema de arquivos e o núcleo são informados.
+
+### A chamada de sistema EXEC
+
+- Quando um comando é digitado no terminal, o _shell_ cria um novo processo, o qual executa então o comando solicitado. Seria possível ter uma única chamada de sistema para executar as operações fork e exec simultaneamente, mas elas foram fornecidas como duas chamadas distintas por um motivo muito bom: facilitar a implementação de redirecionamento de E/S. Quando o _shell_ cria um outro processo, se a entrada padrão é redirecionada, o filho a fecha e, então, abre uma nova entrada padrão, antes de executar o comando. Dessa maneira, o processo recentemente iniciado herda a entrada padrão redirecionada. A saída padrão é tratada da mesma maneira.
+
+> Exec é a chamada de sistema mais complexa no MINIX 3. Ela precisa substituir a imagem de memória corrente por uma nova, incluindo a configuração de uma nova pilha. Evidentemente, a nova imagem deve ser um arquivo binário executável.
 
 - Figura 4-1 -> pag 350
 - Figura 4-2 -> pag 351
@@ -286,5 +320,7 @@ Quando ocorre uma falta de página, o sistema operacional precisa escolher uma p
 - Figura 4-24 -> pag 387
 - Figura 4-30 -> pag 393
 - Figura 4-31 -> pag 395
+- Figura 4-33 -> pag 399
+- Figura 4-34 -> pag 400
 
 </div>
