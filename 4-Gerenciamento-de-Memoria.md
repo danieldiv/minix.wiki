@@ -297,7 +297,7 @@ Quando ocorre uma falta de página, o sistema operacional precisa escolher uma p
 
 > Um processo que saiu ou foi eliminado, mas cujo pai (ainda) não executou uma operação wait para ele, entra em uma espécie de animação suspensa, às vezes conhecida como **estado zumbi**
 
-- Quando o pai fi nalmente executa a operação wait, a entrada da tabela de processos é liberada e o sistema de arquivos e o núcleo são informados.
+- Quando o pai finalmente executa a operação wait, a entrada da tabela de processos é liberada e o sistema de arquivos e o núcleo são informados.
 
 ### A chamada de sistema EXEC
 
