@@ -106,8 +106,8 @@ Com um sistema de lotes, organizar a memória em partições fixas é simples e 
 - Quando os processos e lacunas são mantidos em uma lista ordenada pelo endereço, vários algoritmos podem ser usados para alocar memória para um processo recentemente criado (ou para um processo já existente que esteja sendo sofrendo swap do disco para a memória).
   - `o primeiro que couber (first fit)` -> O gerenciador de processos percorre toda a lista de segmentos até encontrar uma lacuna que seja grande o suficiente, algoritmo rápido, pois pesquisa o mínimo possível.
   - `o próximo que melhor couber (next fit)` -> procura até encontrar uma lacuna conveniente e memoriza essa posição. Possui desempenho pior que **o primeiro que couber (first fit)**.
-  - `o que melhor couber (best fit)` -> pesquisa a lista inteira e pega a menor lacuna que seja adequada. Algoritimo mais lento, pois precisa pesquisar a lista inteira sempre que é chamado. Gera lacunas maiores.
-  - `o que pior couber (worst fit)` -> Pega sempre a maior lacuna disponível, de modo que a lacuna dividida será grande o bastante para ser útil. Não é um bom algoritimo.
+  - `o que melhor couber (best fit)` -> pesquisa a lista inteira e pega a menor lacuna que seja adequada. Algoritmo mais lento, pois precisa pesquisar a lista inteira sempre que é chamado. Gera lacunas maiores.
+  - `o que pior couber (worst fit)` -> Pega sempre a maior lacuna disponível, de modo que a lacuna dividida será grande o bastante para ser útil. Não é um bom algoritmo.
 
 > Com uma lista de lacunas ordenada pelo tamanho, os algoritmos do o _primeiro que couber_ e do _o que melhor couber_ são igualmente rápidos e o algoritmo do _o próximo que couber_ é inútil.
 
@@ -158,7 +158,7 @@ A idéia básica por trás da memória virtual é que o tamanho combinado do pro
 
 > Solução para problema 1 -> Tabelas de página multinível
 
-## Algoritimos de substituição de página
+## Algoritmos de substituição de página
 
 Quando ocorre uma falta de página, o sistema operacional precisa escolher uma página para remover da memória, para liberar espaço para a página que precisa ser trazida. Se a página a ser removida tiver sido modificada enquanto estava na memória, ela deverá ser escrita no disco para atualizar sua cópia no disco.
 
