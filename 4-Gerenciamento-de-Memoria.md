@@ -194,6 +194,8 @@ Quando ocorre uma falta de página, o sistema operacional precisa escolher uma p
 
 - Uma modificação simples no algoritmo FIFO, que evita o problema de jogar fora uma página muito utilizada, é inspecionar o bit R da página mais antiga. Se ele for 0, a página é antiga e não utilizada; portanto, é substituída imediatamente. Se o bit R é 1, o bit é zerado, a página é colocada no final da lista de páginas e seu tempo de carga é atualizado como se ela tivesse acabado de chegar na memória. Então, a pesquisa continua.
 
+![Scrennshot](imgs/fig4-14.png "fig4-14")
+
 > Ineficiente
 
 ### O algoritmo do relógio para substituição de página
@@ -314,6 +316,7 @@ Quando ocorre uma falta de página, o sistema operacional precisa escolher uma p
 - Figura 4-7 -> pag 359
 - Figura 4-8 -> pag 360
 - Figura 4-9 -> pag 362
+- Figura 4-14 -> pag 373
 - Figura 4-15 -> pag 373
 - Figura 4-22 -> pag 385
 - Figura 4-23 -> pag 386
